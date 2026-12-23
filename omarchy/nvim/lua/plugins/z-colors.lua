@@ -2,7 +2,7 @@
 -- (classic IntelliJ), "jb" (current IntelliJ) or "vscode". The light one is used
 -- when the Omarchy theme is light. To follow the desktop theme again, set the
 -- colorscheme line and the theme-hotreload line below aside.
-local dark_scheme, light_scheme = "darcula-dark", "vscode"
+local dark_scheme, light_scheme = "vscode", "vscode"
 
 local function apply()
   local light = false
