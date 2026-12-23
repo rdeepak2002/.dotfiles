@@ -35,3 +35,6 @@ o.bind("SUPER + SHIFT + L", "Swap window to the right", hl.dsp.window.swap({ dir
 
 -- No shortcut for the Hardware menu.
 hl.unbind("SUPER + CTRL + H")
+
+-- No shortcut for making a window solid or see-through.
+hl.unbind("SUPER + BACKSPACE")
