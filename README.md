@@ -43,6 +43,7 @@ Updates only go one way. To publish your own changes, commit and push from `~/.d
 | `omarchy/hypr/input.lua` | Omarchy | Pointer speed, touchpad scrolling, no tap to click, Control and Command swapped on the MacBook keyboard, and swipe gestures turned off |
 | `omarchy/hypr/looknfeel.lua` | Omarchy | Rounded corners and gaps |
 | `omarchy/backgrounds` | Omarchy | Extra wallpapers for a theme |
+| `omarchy/hypr/after-toggles.lua` | Omarchy | Solid websites, glassy Google search and new tabs |
 | `omarchy/hypr/bindings.lua` | Omarchy | Extra keyboard shortcuts |
 | `omarchy/nvim/` | Omarchy | Neovim config, based on Omarchy's LazyVim setup. It follows the current theme |
 | `omarchy/shell/shell.json` | Omarchy | Bar and dock layout |
