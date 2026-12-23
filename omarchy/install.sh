@@ -23,6 +23,7 @@ fi
 # After the plugin, because enabling it writes to shell.json.
 link "$DOTFILES/omarchy/hypr/input.lua" "$HOME/.config/hypr/input.lua"
 link "$DOTFILES/omarchy/hypr/bindings.lua" "$HOME/.config/hypr/bindings.lua"
+link "$DOTFILES/omarchy/nvim" "$HOME/.config/nvim"
 link "$DOTFILES/omarchy/shell/shell.json" "$HOME/.config/omarchy/shell.json"
 if [ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]; then
   hyprctl reload >/dev/null
