@@ -4,4 +4,5 @@ catppuccin
 catppuccin-latte
 
 # Extra themes installed from Git: "name url". Kept up to date by record-themes.sh.
+cozy-ui https://github.com/arsh240311/omarchy-cozy-ui.git
 null https://github.com/mlive1992/omarchy-null-theme.git
