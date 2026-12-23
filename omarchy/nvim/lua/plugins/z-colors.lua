@@ -1,6 +1,9 @@
--- Always use VS Code's default colors, whatever the desktop theme is: the dark
--- ones, or the light ones when the Omarchy theme is light. To follow the
--- desktop theme again, delete this file.
+-- Neovim's colors, whatever the desktop theme is. Dark can be "darcula-dark"
+-- (classic IntelliJ), "jb" (current IntelliJ) or "vscode". The light one is used
+-- when the Omarchy theme is light. To follow the desktop theme again, set the
+-- colorscheme line and the theme-hotreload line below aside.
+local dark_scheme, light_scheme = "darcula-dark", "vscode"
+
 local function apply()
   local light = false
   local colors = io.open(vim.fn.expand("~/.local/state/omarchy/current/theme/colors.toml"))
@@ -9,7 +12,7 @@ local function apply()
     colors:close()
   end
   vim.o.background = light and "light" or "dark"
-  vim.cmd.colorscheme("vscode")
+  vim.cmd.colorscheme(light and light_scheme or dark_scheme)
 end
 
 return {
