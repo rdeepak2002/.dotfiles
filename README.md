@@ -46,6 +46,7 @@ Updates only go one way. To publish your own changes, commit and push from `~/.d
 | `omarchy/theme` | Omarchy | Theme |
 | `omarchy/settings.sh` | Omarchy | Agent CLIs to install, default agent and Claude model |
 | `omarchy/opensky.sh` | Omarchy | Installs [Opensky](https://github.com/saadkamal/opensky) (Super+Alt+O) |
+| `omarchy/opensky-voice.sh` | Omarchy | Local Whisper speech recognition for Opensky, as a background service |
 
 The theme, default agent and Claude model are applied once, and again only when they change here, so
 an update doesn't undo a different choice made on one machine.
