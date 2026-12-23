@@ -4,4 +4,4 @@ catppuccin
 catppuccin-latte
 
 # Extra themes installed from Git: "name url". Kept up to date by record-themes.sh.
-null https://github.com/mlive1992/omarchy-null-theme.git
+solitude https://github.com/HANCORE-linux/omarchy-solitude-theme.git
