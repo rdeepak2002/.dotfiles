@@ -33,7 +33,7 @@ while read -r name file; do
   case "$name" in '#'*|'') continue ;; esac
   dest="$HOME/.config/omarchy/backgrounds/$name/${file##*/}"
   [ -f "$dest" ] && continue
-  mkdir -p "${dest%/*}" && cp "/usr/share/omarchy/themes/$file" "$dest" || echo "  FAIL  could not add wallpaper $file"
+  mkdir -p "${dest%/*}" && cp "/usr/share/omarchy/themes/${file%/*}/backgrounds/${file##*/}" "$dest" || echo "  FAIL  could not add wallpaper $file"
 done < "$DOTFILES/omarchy/backgrounds"
 
 # once <name> <value> <command...>: run the command when the value here is new,
