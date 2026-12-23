@@ -1,0 +1,46 @@
+# Apps and choices beyond a stock Omarchy. Sourced by install.sh.
+
+# Installed with Omarchy's own commands, which skip what is already there.
+CLIS="claude codex agy grok muse"
+DEFAULT_AGENT=codex
+CLAUDE_MODEL=claude-opus-5-6
+THEME="$(cat "$DOTFILES/omarchy/theme")"
+
+for cli in $CLIS; do
+  omarchy install ai cli --check "$cli" || omarchy install ai cli "$cli" || echo "  FAIL  could not install $cli"
+done
+has gh || omarchy-pkg-add-curated github-cli || echo "  FAIL  could not install gh"
+
+# once <name> <value> <command...>: run the command when the value here is new,
+# so that updates don't undo a different choice made on this machine.
+APPLIED="$HOME/.local/state/dotfiles"
+once() {
+  name=$1 value=$2
+  shift 2
+  if [ "$(cat "$APPLIED/$name" 2>/dev/null)" = "$value" ]; then echo "  ok    $name"; return; fi
+  if "$@"; then
+    mkdir -p "$APPLIED"
+    echo "$value" > "$APPLIED/$name"
+    echo "  set   $name: $value"
+  else
+    echo "  FAIL  $name: $value"
+  fi
+}
+
+set_theme() {
+  [ "$(cat "$HOME/.local/state/omarchy/current/theme.name" 2>/dev/null)" = "$THEME" ] || omarchy theme set "$THEME"
+}
+
+set_default_agent() {
+  [ "$(omarchy default agent)" = "$DEFAULT_AGENT" ] || omarchy default agent --select "$DEFAULT_AGENT"
+}
+
+set_claude_model() {
+  settings="$HOME/.claude/settings.json"
+  [ -s "$settings" ] || echo '{}' > "$settings"
+  updated="$(jq --arg model "$CLAUDE_MODEL" '.model = $model' "$settings")" && printf '%s\n' "$updated" > "$settings"
+}
+
+once theme "$THEME" set_theme
+once default-agent "$DEFAULT_AGENT" set_default_agent
+once claude-model "$CLAUDE_MODEL" set_claude_model

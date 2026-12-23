@@ -1,5 +1,8 @@
 # Omarchy-only setup. Sourced by ../install.sh, never run on macOS.
 
+. "$DOTFILES/omarchy/settings.sh"
+bash "$DOTFILES/omarchy/opensky.sh" || echo "  FAIL  could not install Opensky"
+
 # Computer use: gives agents their own desktop. The Omarchy plugin carries the
 # bar widget and the MCP server Codex uses; Claude Code has its own plugin.
 CU_REPO=enricofranke/omarchy-computer-use
@@ -20,6 +23,7 @@ fi
 
 # After the plugin, because enabling it writes to shell.json.
 link "$DOTFILES/omarchy/hypr/input.lua" "$HOME/.config/hypr/input.lua"
+link "$DOTFILES/omarchy/hypr/bindings.lua" "$HOME/.config/hypr/bindings.lua"
 link "$DOTFILES/omarchy/shell/shell.json" "$HOME/.config/omarchy/shell.json"
 if [ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]; then
   hyprctl reload >/dev/null

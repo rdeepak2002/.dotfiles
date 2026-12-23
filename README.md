@@ -41,7 +41,14 @@ Updates only go one way. To publish your own changes, commit and push from `~/.d
 | `agents/mcp.json` | everywhere | MCP servers for both agents |
 | `omarchy/skills/<name>/SKILL.md` | Omarchy | Skills that only make sense on Omarchy |
 | `omarchy/hypr/input.lua` | Omarchy | Pointer speed, touchpad scrolling, and Control and Command swapped on the MacBook keyboard |
+| `omarchy/hypr/bindings.lua` | Omarchy | Extra keyboard shortcuts |
 | `omarchy/shell/shell.json` | Omarchy | Bar and dock layout |
+| `omarchy/theme` | Omarchy | Theme |
+| `omarchy/settings.sh` | Omarchy | Agent CLIs to install, default agent and Claude model |
+| `omarchy/opensky.sh` | Omarchy | Installs [Opensky](https://github.com/saadkamal/opensky) (Super+Alt+O) |
+
+The theme, default agent and Claude model are applied once, and again only when they change here, so
+an update doesn't undo a different choice made on one machine.
 
 Configs are symlinked, so editing the live file edits the repo. Run `install.sh` again after adding
 a skill or changing `mcp.json`.
@@ -58,6 +65,11 @@ Removing an entry does not unregister it; use `claude mcp remove` or `codex mcp 
 
 `agentdesk` is listed for Codex only because Claude Code gets it from a plugin, which
 `omarchy/install.sh` installs.
+
+## After installing on a new machine
+
+Sign in to what can't be stored here: `claude`, `codex`, the other agent CLIs, Opensky, `gh auth login`,
+and `omarchy setup git` for your Git name and email.
 
 ## Not included
 
