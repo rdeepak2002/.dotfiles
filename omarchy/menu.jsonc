@@ -1,0 +1,8 @@
+{
+  // Changes to the Omarchy menu. The format is explained in
+  // /usr/share/omarchy/config/omarchy/extensions/omarchy-menu.jsonc
+
+  // Show only the themes listed in ~/.dotfiles/omarchy/themes.
+  // All fields are repeated because the aliases are lost otherwise, and the Theme shortcuts need them.
+  "appearance.theme": {"icon":"󰸌","label":"Theme","aliases":["theme","themes"],"action":"bash ~/.dotfiles/omarchy/theme-menu.sh"},
+}

@@ -11,6 +11,14 @@ for cli in $CLIS; do
 done
 has gh || omarchy-pkg-add-curated github-cli || echo "  FAIL  could not install gh"
 
+# Extra themes from Git.
+while read -r name url; do
+  case "$name" in '#'*) continue ;; esac
+  [ -n "$url" ] || continue
+  [ -d "$HOME/.config/omarchy/themes/$name" ] || git clone --quiet "$url" "$HOME/.config/omarchy/themes/$name" </dev/null ||
+    echo "  FAIL  could not install theme $name"
+done < "$DOTFILES/omarchy/themes"
+
 # once <name> <value> <command...>: run the command when the value here is new,
 # so that updates don't undo a different choice made on this machine.
 APPLIED="$HOME/.local/state/dotfiles"

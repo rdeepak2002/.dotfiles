@@ -40,11 +40,13 @@ Updates only go one way. To publish your own changes, commit and push from `~/.d
 | `agents/skills/<name>/SKILL.md` | everywhere | Skills for both agents |
 | `agents/mcp.json` | everywhere | MCP servers for both agents |
 | `omarchy/skills/<name>/SKILL.md` | Omarchy | Skills that only make sense on Omarchy |
-| `omarchy/hypr/input.lua` | Omarchy | Pointer speed, touchpad scrolling, Control and Command swapped on the MacBook keyboard, and fewer swipe gestures |
+| `omarchy/hypr/input.lua` | Omarchy | Pointer speed, touchpad scrolling, Control and Command swapped on the MacBook keyboard, and swipe gestures turned off |
 | `omarchy/hypr/bindings.lua` | Omarchy | Extra keyboard shortcuts |
 | `omarchy/nvim/` | Omarchy | Neovim config, based on Omarchy's LazyVim setup. It follows the current theme |
 | `omarchy/shell/shell.json` | Omarchy | Bar and dock layout |
-| `omarchy/theme` | Omarchy | Theme |
+| `omarchy/theme` | Omarchy | Current theme, updated by itself when you switch |
+| `omarchy/themes` | Omarchy | Built-in themes to show in the Theme menu, and extra themes to install |
+| `omarchy/menu.jsonc` | Omarchy | Changes to the Omarchy menu |
 | `omarchy/settings.sh` | Omarchy | Agent CLIs to install, default agent and Claude model |
 
 The theme, default agent and Claude model are applied once, and again only when they change here, so

@@ -1,0 +1,6 @@
+# Themes to show in Omarchy's Theme menu.
+# Built-in themes: one name per line. Add or remove lines freely.
+catppuccin
+catppuccin-latte
+
+# Extra themes installed from Git: "name url". Kept up to date by record-themes.sh.

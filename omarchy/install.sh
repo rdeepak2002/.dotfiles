@@ -1,5 +1,6 @@
 # Omarchy-only setup. Sourced by ../install.sh, never run on macOS.
 
+export DOTFILES_INSTALLING=1
 . "$DOTFILES/omarchy/settings.sh"
 
 # Computer use: gives agents their own desktop. The Omarchy plugin carries the
@@ -24,6 +25,8 @@ fi
 link "$DOTFILES/omarchy/hypr/input.lua" "$HOME/.config/hypr/input.lua"
 link "$DOTFILES/omarchy/hypr/bindings.lua" "$HOME/.config/hypr/bindings.lua"
 link "$DOTFILES/omarchy/nvim" "$HOME/.config/nvim"
+link "$DOTFILES/omarchy/menu.jsonc" "$HOME/.config/omarchy/extensions/omarchy-menu.jsonc"
+link "$DOTFILES/omarchy/record-themes.sh" "$HOME/.config/omarchy/hooks/theme-set.d/50-dotfiles"
 link "$DOTFILES/omarchy/shell/shell.json" "$HOME/.config/omarchy/shell.json"
 if [ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]; then
   hyprctl reload >/dev/null
