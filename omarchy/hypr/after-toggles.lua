@@ -8,3 +8,6 @@ local glassy_pages = "^(New Tab|.* - Google Search)( [-—] .*)?$"
 
 o.window({ class = browsers }, { opacity = "1.0 override 1.0 override" })
 o.window({ class = browsers, title = glassy_pages }, { opacity = "0.75 override 0.75 override" })
+
+-- Pictures and videos are solid too: Omarchy's viewer and screenshot editor.
+o.window("^(omaview|omasnap.*|imv|mpv)$", { opacity = "1.0 override 1.0 override" })
