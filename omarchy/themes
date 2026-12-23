@@ -4,4 +4,5 @@ catppuccin
 catppuccin-latte
 
 # Extra themes installed from Git: "name url". Kept up to date by record-themes.sh.
+amekoji https://github.com/atif-1402/omarchy-amekoji-theme.git
 solitude https://github.com/HANCORE-linux/omarchy-solitude-theme.git

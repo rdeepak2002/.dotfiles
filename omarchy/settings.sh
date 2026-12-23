@@ -58,5 +58,7 @@ set_claude_model() {
 }
 
 once theme "$THEME" set_theme
+once window-glass glassy omarchy hyprland window transparency glassy
+once bar-background glassy omarchy bar background glassy
 once default-agent "$DEFAULT_AGENT" set_default_agent
 once claude-model "$CLAUDE_MODEL" set_claude_model

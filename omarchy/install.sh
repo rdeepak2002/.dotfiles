@@ -24,6 +24,7 @@ fi
 # After the plugin, because enabling it writes to shell.json.
 link "$DOTFILES/omarchy/hypr/input.lua" "$HOME/.config/hypr/input.lua"
 link "$DOTFILES/omarchy/hypr/bindings.lua" "$HOME/.config/hypr/bindings.lua"
+link "$DOTFILES/omarchy/hypr/looknfeel.lua" "$HOME/.config/hypr/looknfeel.lua"
 link "$DOTFILES/omarchy/nvim" "$HOME/.config/nvim"
 link "$DOTFILES/omarchy/menu.jsonc" "$HOME/.config/omarchy/extensions/omarchy-menu.jsonc"
 link "$DOTFILES/omarchy/record-themes.sh" "$HOME/.config/omarchy/hooks/theme-set.d/50-dotfiles"

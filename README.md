@@ -41,15 +41,16 @@ Updates only go one way. To publish your own changes, commit and push from `~/.d
 | `agents/mcp.json` | everywhere | MCP servers for both agents |
 | `omarchy/skills/<name>/SKILL.md` | Omarchy | Skills that only make sense on Omarchy |
 | `omarchy/hypr/input.lua` | Omarchy | Pointer speed, touchpad scrolling, no tap to click, Control and Command swapped on the MacBook keyboard, and swipe gestures turned off |
+| `omarchy/hypr/looknfeel.lua` | Omarchy | Rounded corners and gaps |
 | `omarchy/hypr/bindings.lua` | Omarchy | Extra keyboard shortcuts |
 | `omarchy/nvim/` | Omarchy | Neovim config, based on Omarchy's LazyVim setup. It follows the current theme |
 | `omarchy/shell/shell.json` | Omarchy | Bar and dock layout |
 | `omarchy/theme` | Omarchy | Current theme, updated by itself when you switch |
 | `omarchy/themes` | Omarchy | Built-in themes to show in the Theme menu, and extra themes to install |
 | `omarchy/menu.jsonc` | Omarchy | Changes to the Omarchy menu |
-| `omarchy/settings.sh` | Omarchy | Agent CLIs to install, default agent and Claude model, and no swipe navigation in Chrome |
+| `omarchy/settings.sh` | Omarchy | Glass effect, agent CLIs to install, default agent and Claude model, and no swipe navigation in Chrome |
 
-The theme, default agent and Claude model are applied once, and again only when they change here, so
+The theme, glass effect, default agent and Claude model are applied once, and again only when they change here, so
 an update doesn't undo a different choice made on one machine.
 
 Configs are symlinked, so editing the live file edits the repo. Run `install.sh` again after adding
