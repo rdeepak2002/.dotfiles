@@ -45,8 +45,6 @@ Updates only go one way. To publish your own changes, commit and push from `~/.d
 | `omarchy/shell/shell.json` | Omarchy | Bar and dock layout |
 | `omarchy/theme` | Omarchy | Theme |
 | `omarchy/settings.sh` | Omarchy | Agent CLIs to install, default agent and Claude model |
-| `omarchy/opensky.sh` | Omarchy | Installs [Opensky](https://github.com/saadkamal/opensky) (Super+Alt+O) |
-| `omarchy/opensky-voice.sh` | Omarchy | Local Whisper speech recognition for Opensky, as a background service |
 
 The theme, default agent and Claude model are applied once, and again only when they change here, so
 an update doesn't undo a different choice made on one machine.
@@ -69,7 +67,7 @@ Removing an entry does not unregister it; use `claude mcp remove` or `codex mcp 
 
 ## After installing on a new machine
 
-Sign in to what can't be stored here: `claude`, `codex`, the other agent CLIs, Opensky, `gh auth login`,
+Sign in to what can't be stored here: `claude`, `codex`, the other agent CLIs, `gh auth login`,
 and `omarchy setup git` for your Git name and email.
 
 ## Not included

@@ -1,8 +1,6 @@
 # Omarchy-only setup. Sourced by ../install.sh, never run on macOS.
 
 . "$DOTFILES/omarchy/settings.sh"
-bash "$DOTFILES/omarchy/opensky.sh" || echo "  FAIL  could not install Opensky"
-bash "$DOTFILES/omarchy/opensky-voice.sh" || echo "  FAIL  could not set up voice for Opensky"
 
 # Computer use: gives agents their own desktop. The Omarchy plugin carries the
 # bar widget and the MCP server Codex uses; Claude Code has its own plugin.
