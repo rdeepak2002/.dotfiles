@@ -4,6 +4,7 @@
 CLIS="claude codex agy grok muse"
 DEFAULT_AGENT=codex
 CLAUDE_MODEL=claude-opus-5-6
+WALLPAPER=amekoji/1-tree-tops.webp
 THEME="$(cat "$DOTFILES/omarchy/theme")"
 
 for cli in $CLIS; do
@@ -26,6 +27,14 @@ while read -r name url; do
   [ -d "$HOME/.config/omarchy/themes/$name" ] || git clone --quiet "$url" "$HOME/.config/omarchy/themes/$name" </dev/null ||
     echo "  FAIL  could not install theme $name"
 done < "$DOTFILES/omarchy/themes"
+
+# Extra wallpapers, copied from Omarchy's built-in themes.
+while read -r name file; do
+  case "$name" in '#'*|'') continue ;; esac
+  dest="$HOME/.config/omarchy/backgrounds/$name/${file##*/}"
+  [ -f "$dest" ] && continue
+  mkdir -p "${dest%/*}" && cp "/usr/share/omarchy/themes/$file" "$dest" || echo "  FAIL  could not add wallpaper $file"
+done < "$DOTFILES/omarchy/backgrounds"
 
 # once <name> <value> <command...>: run the command when the value here is new,
 # so that updates don't undo a different choice made on this machine.
@@ -58,6 +67,7 @@ set_claude_model() {
 }
 
 once theme "$THEME" set_theme
+once wallpaper "$WALLPAPER" omarchy theme bg set "$HOME/.config/omarchy/backgrounds/$WALLPAPER"
 once window-glass glassy omarchy hyprland window transparency glassy
 once bar-background glassy omarchy bar background glassy
 once default-agent "$DEFAULT_AGENT" set_default_agent
