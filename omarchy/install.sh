@@ -3,8 +3,8 @@
 export DOTFILES_INSTALLING=1
 . "$DOTFILES/omarchy/settings.sh"
 
-# Computer use: gives agents their own desktop. The Omarchy plugin carries the
-# bar widget and the MCP server Codex uses; Claude Code has its own plugin.
+# Computer use: gives agents their own desktop. The Omarchy plugin carries a
+# bar widget (not on my bar) and the MCP server Codex uses; Claude Code has its own plugin.
 CU_REPO=enricofranke/omarchy-computer-use
 CU_DIR="$HOME/.config/omarchy/plugins/io.github.enricofranke.omarchy-computer-use"
 
