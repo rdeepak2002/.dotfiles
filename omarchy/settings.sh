@@ -11,6 +11,14 @@ for cli in $CLIS; do
 done
 has gh || omarchy-pkg-add-curated github-cli || echo "  FAIL  could not install gh"
 
+# No two-finger swipe for back and forward in Chrome and Chromium. The files are
+# edited, not linked, because Omarchy adds flags for each machine's hardware.
+for flags in "$HOME/.config/chrome-flags.conf" "$HOME/.config/chromium-flags.conf"; do
+  [ -f "$flags" ] || continue
+  sed -i --follow-symlinks 's/TouchpadOverscrollHistoryNavigation,//; s/,TouchpadOverscrollHistoryNavigation//' "$flags"
+  grep -q '^--overscroll-history-navigation=' "$flags" || echo '--overscroll-history-navigation=0' >> "$flags"
+done
+
 # Extra themes from Git.
 while read -r name url; do
   case "$name" in '#'*) continue ;; esac
