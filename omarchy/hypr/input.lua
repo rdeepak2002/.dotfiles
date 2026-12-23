@@ -87,3 +87,12 @@ hl.device({
   name = "apple-spi-keyboard",
   kb_options = "omarchy:shift_caps_compose,ctrl:swap_lwin_lctl,ctrl:swap_rwin_rctl",
 })
+
+-- Turn off Omarchy's gestures for the quick console (3 fingers up), the menu
+-- (3 down), moving windows between workspaces (4 left/right) and full screen
+-- (4 down). Swiping 3 fingers left/right still switches workspaces.
+hl.gesture({ fingers = 3, direction = "up", action = "unset" })
+hl.gesture({ fingers = 3, direction = "down", action = "unset" })
+hl.gesture({ fingers = 4, direction = "left", action = "unset" })
+hl.gesture({ fingers = 4, direction = "right", action = "unset" })
+hl.gesture({ fingers = 4, direction = "down", action = "unset" })

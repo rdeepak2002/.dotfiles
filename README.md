@@ -40,7 +40,7 @@ Updates only go one way. To publish your own changes, commit and push from `~/.d
 | `agents/skills/<name>/SKILL.md` | everywhere | Skills for both agents |
 | `agents/mcp.json` | everywhere | MCP servers for both agents |
 | `omarchy/skills/<name>/SKILL.md` | Omarchy | Skills that only make sense on Omarchy |
-| `omarchy/hypr/input.lua` | Omarchy | Pointer speed, touchpad scrolling, and Control and Command swapped on the MacBook keyboard |
+| `omarchy/hypr/input.lua` | Omarchy | Pointer speed, touchpad scrolling, Control and Command swapped on the MacBook keyboard, and fewer swipe gestures |
 | `omarchy/hypr/bindings.lua` | Omarchy | Extra keyboard shortcuts |
 | `omarchy/shell/shell.json` | Omarchy | Bar and dock layout |
 | `omarchy/theme` | Omarchy | Theme |
