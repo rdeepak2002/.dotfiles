@@ -42,7 +42,6 @@ Updates only go one way. To publish your own changes, commit and push from `~/.d
 | `omarchy/skills/<name>/SKILL.md` | Omarchy | Skills that only make sense on Omarchy |
 | `omarchy/hypr/input.lua` | Omarchy | Pointer speed, touchpad scrolling, no tap to click, Control and Command swapped on the MacBook keyboard, and swipe gestures turned off |
 | `omarchy/hypr/looknfeel.lua` | Omarchy | Rounded corners and gaps |
-| `omarchy/hypr/after-toggles.lua` | Omarchy | Keeps browsers solid when windows are glassy |
 | `omarchy/backgrounds` | Omarchy | Extra wallpapers for a theme |
 | `omarchy/hypr/bindings.lua` | Omarchy | Extra keyboard shortcuts |
 | `omarchy/nvim/` | Omarchy | Neovim config, based on Omarchy's LazyVim setup. It follows the current theme |
