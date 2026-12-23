@@ -23,6 +23,9 @@ fi
 
 # After the plugin, because enabling it writes to shell.json.
 link "$DOTFILES/omarchy/hypr/input.lua" "$HOME/.config/hypr/input.lua"
+mkdir -p "$HOME/Documents/Screenshots"
+mkdir -p "$HOME/.config/uwsm/env.d"
+link "$DOTFILES/omarchy/uwsm-screenshots.sh" "$HOME/.config/uwsm/env.d/50-screenshots.sh"
 link "$DOTFILES/omarchy/hypr/bindings.lua" "$HOME/.config/hypr/bindings.lua"
 link "$DOTFILES/omarchy/hypr/looknfeel.lua" "$HOME/.config/hypr/looknfeel.lua"
 link "$DOTFILES/omarchy/hypr/after-toggles.lua" "$HOME/.config/hypr/after-toggles.lua"

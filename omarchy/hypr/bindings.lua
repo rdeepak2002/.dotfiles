@@ -41,7 +41,8 @@ hl.unbind("SUPER + BACKSPACE")
 hl.unbind("SUPER + SHIFT + BACKSPACE")
 hl.unbind("SUPER + CTRL + BACKSPACE")
 
--- Command+Shift+4 on the MacBook, like macOS: pick an area or window, copy it,
--- and keep the file in /tmp, which is emptied on restart. code:13 is the 4 key.
-o.bind("CTRL + SHIFT + code:13", "Temporary screenshot",
-  "mkdir -p -m 700 /tmp/screenshots && OMASNAP_SCREENSHOT_DIR=/tmp/screenshots omarchy-capture-screenshot")
+-- Every screenshot goes to ~/Documents/Screenshots and the clipboard.
+hl.env("OMASNAP_SCREENSHOT_DIR", os.getenv("HOME") .. "/Documents/Screenshots")
+
+-- Command+Shift+4 on the MacBook, like macOS. code:13 is the 4 key.
+o.bind("CTRL + SHIFT + code:13", "Screenshot", "omarchy-capture-screenshot")
