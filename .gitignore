@@ -1,0 +1,11 @@
+# This repo is public: never commit credentials.
+.env
+.env.*
+*.pem
+*.key
+auth.json
+.credentials.json
+*credentials*.json
+*.bak.*
+.DS_Store
+__pycache__/

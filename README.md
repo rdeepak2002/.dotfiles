@@ -1,0 +1,66 @@
+# dotfiles
+
+Works on macOS and [Omarchy](https://omarchy.org). The installer detects which one it is on.
+
+## Install
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/rdeepak2002/.dotfiles/main/bootstrap.sh | bash
+```
+
+This clones the repo to `~/.dotfiles`, links everything into place and turns on automatic updates.
+It needs `git` (on macOS: `xcode-select --install`). It is safe to run again, and files it replaces
+are kept next to the original as `.bak.<timestamp>`.
+
+## Automatic updates
+
+Every 6 hours `update.sh` pulls the latest version from GitHub and reinstalls if anything changed.
+That means new commits here run on your machine without asking, so fork the repo if it isn't yours.
+Local edits are never overwritten; if they conflict with an update, the update is skipped.
+
+| | Omarchy / Linux | macOS |
+|---|---|---|
+| Update now | `~/.dotfiles/update.sh` | `~/.dotfiles/update.sh` |
+| See the log | `journalctl --user -u dotfiles-update` | `cat ~/Library/Logs/dotfiles-update.log` |
+| Turn off | `systemctl --user disable --now dotfiles-update.timer` | `launchctl unload -w ~/Library/LaunchAgents/com.github.rdeepak2002.dotfiles-update.plist` |
+
+To install without them:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/rdeepak2002/.dotfiles/main/bootstrap.sh | DOTFILES_NO_AUTOUPDATE=1 bash
+```
+
+Updates only go one way. To publish your own changes, commit and push from `~/.dotfiles`.
+
+## What's here
+
+| Path | Used on | What it is |
+|---|---|---|
+| `agents/AGENTS.md` | everywhere | Global rules for both Claude Code and Codex |
+| `agents/skills/<name>/SKILL.md` | everywhere | Skills for both agents |
+| `agents/mcp.json` | everywhere | MCP servers for both agents |
+| `omarchy/skills/<name>/SKILL.md` | Omarchy | Skills that only make sense on Omarchy |
+| `omarchy/hypr/input.lua` | Omarchy | Pointer speed, touchpad scrolling, and Control and Command swapped on the MacBook keyboard |
+| `omarchy/shell/shell.json` | Omarchy | Bar and dock layout |
+
+Configs are symlinked, so editing the live file edits the repo. Run `install.sh` again after adding
+a skill or changing `mcp.json`.
+
+## Adding an MCP server
+
+```json
+"example": { "url": "https://example.com/mcp" }
+```
+
+or `"command"` and `"args"` for a local one (`$HOME` is expanded). Two optional filters:
+`"platforms": ["macos", "omarchy", "linux"]` and `"agents": ["claude", "codex"]`. Leaving one out means all.
+Removing an entry does not unregister it; use `claude mcp remove` or `codex mcp remove`.
+
+`agentdesk` is listed for Codex only because Claude Code gets it from a plugin, which
+`omarchy/install.sh` installs.
+
+## Not included
+
+- **Secrets.** This repo is public. Keep tokens out of it, `mcp.json` included.
+- **Account connectors** (Gmail, Figma, Supabase and so on). They belong to the claude.ai and ChatGPT
+  accounts, and come back when you sign in.
