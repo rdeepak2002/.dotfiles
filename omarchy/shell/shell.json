@@ -4,10 +4,10 @@
     "layout": {
       "center": [
         {
-          "format": "dddd HH:mm",
+          "format": "dddd, MMMM d  h:mm AP",
           "formatAlt": "d MMMM 'W'ww yyyy",
           "id": "omarchy.clock",
-          "verticalFormat": "HH\n—\nmm"
+          "verticalFormat": "h\n—\nmm\nAP"
         }
       ],
       "centerBegin": [
