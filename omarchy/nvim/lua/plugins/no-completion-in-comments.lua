@@ -1,4 +1,5 @@
--- No autocomplete while typing a comment, so Enter always starts a new line.
+-- No autocomplete in Markdown files or while typing a comment, so Enter always
+-- starts a new line.
 local function in_comment()
   local row, col = unpack(vim.api.nvim_win_get_cursor(0))
   row = row - 1
@@ -23,6 +24,9 @@ return {
     "saghen/blink.cmp",
     opts = {
       enabled = function()
+        if vim.bo.filetype:find("^markdown") then
+          return false
+        end
         local ok, comment = pcall(in_comment)
         if not (ok and comment) then
           return true
