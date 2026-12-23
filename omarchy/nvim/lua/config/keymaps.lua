@@ -9,7 +9,7 @@
 -- {file} is the current file, and the command runs from the project root.
 -- Neovim asks before using a .nvim-run that is new or has changed.
 local runners = { python = "python3 {file}", sh = "bash {file}", javascript = "node {file}", go = "go run {file}" }
-local run_buf, last
+local run_buf, run_win, code_win, last
 
 local function run_command()
   local file = vim.api.nvim_buf_get_name(0)
@@ -51,11 +51,31 @@ vim.keymap.set("n", "<leader>r", function()
     return
   end
   last = run
+  if not in_output then
+    code_win = vim.api.nvim_get_current_win()
+  end
   if run_buf and vim.api.nvim_buf_is_valid(run_buf) then
     vim.api.nvim_buf_delete(run_buf, { force = true })
   end
   vim.cmd("botright 15new")
   run_buf = vim.api.nvim_get_current_buf()
+  local win = vim.api.nvim_get_current_win()
+  run_win = win
+  -- Closing the output goes back to the code, not to the file tree.
+  vim.api.nvim_create_autocmd("WinClosed", {
+    pattern = tostring(win),
+    once = true,
+    callback = function()
+      if vim.api.nvim_get_current_win() ~= win then
+        return
+      end
+      vim.schedule(function()
+        if run_win == win and code_win and vim.api.nvim_win_is_valid(code_win) then
+          vim.api.nvim_set_current_win(code_win)
+        end
+      end)
+    end,
+  })
   vim.fn.jobstart({ "bash", "-c", run.command }, { term = true, cwd = run.cwd })
   vim.keymap.set("n", "q", "<cmd>bdelete!<cr>", { buffer = run_buf, desc = "Close output" })
   vim.cmd("normal! G")
