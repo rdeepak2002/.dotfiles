@@ -76,6 +76,7 @@ hl.config({
     sensitivity = 0.35, -- -1.0 to 1.0 (default: 0)
     touchpad = {
       scroll_factor = 0.3, -- close to macOS at slow speeds (Omarchy default: 0.4)
+      tap_to_click = false, -- only a real press clicks, not a light tap
     },
   },
 })
