@@ -1,0 +1,7 @@
+# Keeps the agents' desktop (agentdesk) from starting its own copy of Hyprland's
+# screen sharing portal, which crashes whenever that desktop closes. The real
+# session starts the portal through SystemdService, so it never runs this Exec.
+[D-BUS Service]
+Name=org.freedesktop.impl.portal.desktop.hyprland
+Exec=/usr/bin/false
+SystemdService=xdg-desktop-portal-hyprland.service

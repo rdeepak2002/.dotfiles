@@ -48,6 +48,7 @@ Updates only go one way. To publish your own changes, commit and push from `~/.d
 | `omarchy/hypr/after-toggles.lua` | Omarchy | Solid websites, pictures and videos; glassy Google search and new tabs; the agents' desktop is tiled |
 | `omarchy/uwsm-screenshots.sh` | Omarchy | Saves screenshots to `~/Documents/Screenshots` |
 | `omarchy/hypr/bindings.lua` | Omarchy | Extra keyboard shortcuts |
+| `omarchy/dbus-services/` | Omarchy | Stops a portal crash each time the agents' desktop closes |
 | `omarchy/lock-screensaver.sh` | Omarchy | Super+Alt+Escape: lock with the screensaver playing on top |
 | `omarchy/nvim/` | Omarchy | Neovim config, based on Omarchy's LazyVim setup. It follows the current theme |
 | `omarchy/shell/shell.json` | Omarchy | Bar and dock layout |

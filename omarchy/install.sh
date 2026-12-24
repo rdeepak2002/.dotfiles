@@ -33,6 +33,7 @@ link "$DOTFILES/omarchy/hypr/after-toggles.lua" "$HOME/.config/hypr/after-toggle
 if [ -f "$HOME/.config/hypr/hyprland.lua" ] && ! grep -q '^require("hypr.after-toggles")' "$HOME/.config/hypr/hyprland.lua"; then
   printf '\n-- From ~/.dotfiles: rules that must come after the toggles.\nrequire("hypr.after-toggles")\n' >>"$HOME/.config/hypr/hyprland.lua"
 fi
+link "$DOTFILES/omarchy/dbus-services/org.freedesktop.impl.portal.desktop.hyprland.service" "$HOME/.local/share/dbus-1/services/org.freedesktop.impl.portal.desktop.hyprland.service"
 link "$DOTFILES/omarchy/nvim" "$HOME/.config/nvim"
 link "$DOTFILES/omarchy/menu.jsonc" "$HOME/.config/omarchy/extensions/omarchy-menu.jsonc"
 link "$DOTFILES/omarchy/record-themes.sh" "$HOME/.config/omarchy/hooks/theme-set.d/50-dotfiles"
