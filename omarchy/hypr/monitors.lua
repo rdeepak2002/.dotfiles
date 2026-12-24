@@ -41,3 +41,10 @@
 -- always 32:9: 7680x2160 where the computer can send it, else 5120x1440.
 -- Matched by name, so it works on any port.
 hl.monitor({ output = "desc:Samsung Electric Company Odyssey G95NC", mode = "maxwidth", position = "auto", scale = "auto" })
+
+-- 14px text while that monitor is connected (Omarchy's default is 12px).
+for _, event in ipairs({ "hyprland.start", "config.reloaded", "monitor.added", "monitor.removed" }) do
+  hl.on(event, function()
+    hl.exec_cmd('"$HOME/.dotfiles/omarchy/monitor-text-size.sh"')
+  end)
+end

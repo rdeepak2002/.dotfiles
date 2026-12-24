@@ -42,6 +42,7 @@ Updates only go one way. To publish your own changes, commit and push from `~/.d
 | `omarchy/skills/<name>/SKILL.md` | Omarchy | Skills that only make sense on Omarchy |
 | `omarchy/hypr/input.lua` | Omarchy | Pointer speed, touchpad scrolling, no tap to click, Control and Command swapped on the MacBook keyboard, and swipe gestures turned off |
 | `omarchy/hypr/monitors.lua` | Omarchy | Runs the Samsung Odyssey Neo G9 57" at its widest mode, so it isn't stretched |
+| `omarchy/monitor-text-size.sh` | Omarchy | 14px text while that monitor is connected, and the earlier size when it isn't |
 | `omarchy/hypr/looknfeel.lua` | Omarchy | Rounded corners and gaps |
 | `omarchy/backgrounds` | Omarchy | Extra wallpapers for a theme |
 | `omarchy/hypr/after-toggles.lua` | Omarchy | Solid websites, pictures and videos; glassy Google search and new tabs |
