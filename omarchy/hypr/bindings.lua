@@ -46,3 +46,8 @@ hl.env("OMASNAP_SCREENSHOT_DIR", os.getenv("HOME") .. "/Documents/Screenshots")
 
 -- Command+Shift+4 on the MacBook, like macOS. code:13 is the 4 key.
 o.bind("CTRL + SHIFT + code:13", "Screenshot", "omarchy-capture-screenshot")
+
+-- Lock with the screensaver playing on top. Super+Ctrl+L still locks without it.
+-- The rule lets the screensaver, and nothing else, show above the lock screen.
+o.bind("SUPER + ALT + ESCAPE", "Lock with screensaver", '"$HOME/.dotfiles/omarchy/lock-screensaver.sh"')
+hl.layer_rule({ match = { namespace = "^org\\.omarchy\\.screensaver$" }, above_lock = 1 })

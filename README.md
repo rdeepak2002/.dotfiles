@@ -45,9 +45,10 @@ Updates only go one way. To publish your own changes, commit and push from `~/.d
 | `omarchy/monitor-text-size.sh` | Omarchy | 14px text while that monitor is connected, and the earlier size when it isn't |
 | `omarchy/hypr/looknfeel.lua` | Omarchy | Rounded corners and gaps |
 | `omarchy/backgrounds` | Omarchy | Extra wallpapers for a theme |
-| `omarchy/hypr/after-toggles.lua` | Omarchy | Solid websites, pictures and videos; glassy Google search and new tabs |
+| `omarchy/hypr/after-toggles.lua` | Omarchy | Solid websites, pictures and videos; glassy Google search and new tabs; the agents' desktop is tiled |
 | `omarchy/uwsm-screenshots.sh` | Omarchy | Saves screenshots to `~/Documents/Screenshots` |
 | `omarchy/hypr/bindings.lua` | Omarchy | Extra keyboard shortcuts |
+| `omarchy/lock-screensaver.sh` | Omarchy | Super+Alt+Escape: lock with the screensaver playing on top |
 | `omarchy/nvim/` | Omarchy | Neovim config, based on Omarchy's LazyVim setup. It follows the current theme |
 | `omarchy/shell/shell.json` | Omarchy | Bar and dock layout |
 | `omarchy/theme` | Omarchy | Current theme, updated by itself when you switch |

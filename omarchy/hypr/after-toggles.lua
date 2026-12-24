@@ -19,3 +19,16 @@ o.window({ class = browsers, title = glassy_pages }, { opacity = glass .. " over
 
 -- Pictures and videos are solid too: Omarchy's viewer and screenshot editor.
 o.window("^(omaview|omasnap.*|imv|mpv)$", { opacity = "1.0 override 1.0 override" })
+
+-- Tile the agents' desktop (agentdesk) when it appears, instead of floating it
+-- over other windows. It maps floating on a hidden workspace and is then moved,
+-- so a window rule can't do this. A nested Hyprland's window is an "aquamarine".
+hl.on("window.move_to_workspace", function(window, workspace)
+  if window and window.class == "aquamarine" and window.floating and workspace and workspace.name ~= "agentdesk" then
+    local target = "address:" .. window.address
+    -- Its plugin still centers the window after moving it, which fails on a tiled one.
+    hl.timer(function()
+      hl.dispatch(hl.dsp.window.float({ action = "off", window = target }))
+    end, { timeout = 500, type = "oneshot" })
+  end
+end)
