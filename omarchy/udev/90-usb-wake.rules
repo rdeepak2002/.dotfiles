@@ -1,0 +1,13 @@
+# Let USB hubs (being plugged in) and keyboards wake the computer from sleep, so
+# a closed laptop comes back on an external monitor without opening the lid.
+ACTION!="add|change", GOTO="usb_wake_end"
+SUBSYSTEM!="usb", GOTO="usb_wake_end"
+ENV{DEVTYPE}!="usb_device", GOTO="usb_wake_end"
+TEST!="power/wakeup", GOTO="usb_wake_end"
+
+# Hubs, including the computer's own ports
+ATTR{bDeviceClass}=="09", ATTR{power/wakeup}="enabled"
+# Keyboards. Some, like the Adv360 Pro, only report a generic HID interface.
+ENV{ID_USB_INTERFACES}=="*:030101:*|:030000:", ATTR{power/wakeup}="enabled"
+
+LABEL="usb_wake_end"

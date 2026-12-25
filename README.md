@@ -49,6 +49,7 @@ Updates only go one way. To publish your own changes, commit and push from `~/.d
 | `omarchy/uwsm-screenshots.sh` | Omarchy | Saves screenshots to `~/Documents/Screenshots` |
 | `omarchy/hypr/bindings.lua` | Omarchy | Extra keyboard shortcuts |
 | `omarchy/dbus-services/` | Omarchy | Stops a portal crash each time the agents' desktop closes |
+| `omarchy/usb-wake.sh`, `omarchy/udev/` | Omarchy | Lets USB hubs and keyboards wake the computer, so a closed laptop comes back on an external monitor. Needs `sudo` once |
 | `omarchy/lock-screensaver.sh` | Omarchy | Super+Alt+Escape: lock with the screensaver playing on top |
 | `omarchy/nvim/` | Omarchy | Neovim config, based on Omarchy's LazyVim setup. It follows the current theme |
 | `omarchy/shell/shell.json` | Omarchy | Bar and dock layout |

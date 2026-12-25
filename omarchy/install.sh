@@ -38,6 +38,7 @@ link "$DOTFILES/omarchy/nvim" "$HOME/.config/nvim"
 link "$DOTFILES/omarchy/menu.jsonc" "$HOME/.config/omarchy/extensions/omarchy-menu.jsonc"
 link "$DOTFILES/omarchy/record-themes.sh" "$HOME/.config/omarchy/hooks/theme-set.d/50-dotfiles"
 link "$DOTFILES/omarchy/shell/shell.json" "$HOME/.config/omarchy/shell.json"
+"$DOTFILES/omarchy/usb-wake.sh" || echo "  FAIL  could not turn on USB wake"
 if [ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]; then
   hyprctl reload >/dev/null
 fi
