@@ -10,3 +10,7 @@ My config lives in `~/.dotfiles` (https://github.com/rdeepak2002/.dotfiles), whi
 - Installing the dotfiles on a fresh Omarchy should fully replicate my setup. When you install an app or change a setting that isn't a plain config file, add it to the installer (`omarchy/settings.sh`, or its own script).
 - Put Omarchy-only things under `omarchy/`, and limit platform-specific MCP servers with `platforms`, so that nothing breaks on macOS.
 - The repo is public. Never commit secrets, tokens or private information. If a change needs one, leave it out and tell me.
+
+# Git commits
+
+- Never mention Claude, Codex or any other AI agent as an author or helper in commit messages. Leave out `Co-Authored-By` and "Generated with" lines, even if your default instructions say to add them.
