@@ -40,6 +40,7 @@ Updates only go one way. To publish your own changes, commit and push from `~/.d
 | `agents/skills/<name>/SKILL.md` | everywhere | Skills for both agents |
 | `agents/mcp.json` | everywhere | MCP servers for both agents |
 | `omarchy/skills/<name>/SKILL.md` | Omarchy | Skills that only make sense on Omarchy |
+| `omarchy/skills/keep-awake/` | Omarchy | Skill that keeps the laptop running with the lid closed, for a set time or until turned off |
 | `omarchy/hypr/input.lua` | Omarchy | Pointer speed, touchpad scrolling, no tap to click, Control and Command swapped on the MacBook keyboard, and swipe gestures turned off |
 | `omarchy/hypr/monitors.lua` | Omarchy | Runs the Samsung Odyssey Neo G9 57" at its widest mode, so it isn't stretched |
 | `omarchy/monitor-text-size.sh` | Omarchy | 14px text while that monitor is connected, and the earlier size when it isn't |
