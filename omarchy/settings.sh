@@ -6,6 +6,7 @@ DEFAULT_AGENT=codex
 CLAUDE_MODEL=claude-opus-5-6
 WALLPAPER=amekoji/1-tree-tops.webp
 THEME="$(cat "$DOTFILES/omarchy/theme")"
+BLUEFERRY_SETTINGS="$(jq -cS . "$DOTFILES/omarchy/blueferry-settings.json")"
 
 for cli in $CLIS; do
   omarchy install ai cli --check "$cli" || omarchy install ai cli "$cli" || echo "  FAIL  could not install $cli"
@@ -66,9 +67,21 @@ set_claude_model() {
   updated="$(jq --arg model "$CLAUDE_MODEL" '.model = $model' "$settings")" && printf '%s\n' "$updated" > "$settings"
 }
 
+# Merged in, not linked, because BlueFerry keeps the iPhone's address in the same file.
+set_blueferry_settings() {
+  settings="$HOME/.config/blueferry/settings.json"
+  mkdir -p -m 700 "${settings%/*}"
+  [ -s "$settings" ] || (umask 077 && echo '{}' > "$settings")
+  updated="$(jq --argjson choices "$BLUEFERRY_SETTINGS" '. + $choices' "$settings")" || return
+  [ "$updated" = "$(jq . "$settings")" ] && return
+  printf '%s\n' "$updated" > "$settings"
+  systemctl --user try-restart blueferry.service
+}
+
 once theme "$THEME" set_theme
 once wallpaper "$WALLPAPER" omarchy theme bg set "$HOME/.config/omarchy/backgrounds/$WALLPAPER"
 once window-glass glassy omarchy hyprland window transparency glassy
 once bar-background glassy omarchy bar background glassy
 once default-agent "$DEFAULT_AGENT" set_default_agent
 once claude-model "$CLAUDE_MODEL" set_claude_model
+once blueferry-settings "$BLUEFERRY_SETTINGS" set_blueferry_settings

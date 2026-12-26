@@ -52,6 +52,7 @@ Updates only go one way. To publish your own changes, commit and push from `~/.d
 | `omarchy/dbus-services/` | Omarchy | Stops a portal crash each time the agents' desktop closes |
 | `omarchy/usb-wake.sh`, `omarchy/udev/` | Omarchy | Lets USB hubs and keyboards wake the computer, so a closed laptop comes back on an external monitor. Needs `sudo` once |
 | `omarchy/blueferry.sh` | Omarchy | Installs [BlueFerry](https://github.com/erikwb/blueferry), for iMessage and SMS from an iPhone over Bluetooth. Needs `sudo` once, then pair the iPhone in the app. `omarchy/install.sh` adds its bar panel |
+| `omarchy/blueferry-settings.json` | Omarchy | BlueFerry's notification and media choices. Never add the rest of its settings file, which has the iPhone's address |
 | `omarchy/lock-screensaver.sh` | Omarchy | Super+Alt+Escape: lock with the screensaver playing on top |
 | `omarchy/nvim/` | Omarchy | Neovim config, based on Omarchy's LazyVim setup. It follows the current theme |
 | `omarchy/shell/shell.json` | Omarchy | Bar and dock layout |
@@ -60,7 +61,7 @@ Updates only go one way. To publish your own changes, commit and push from `~/.d
 | `omarchy/menu.jsonc` | Omarchy | Changes to the Omarchy menu |
 | `omarchy/settings.sh` | Omarchy | Glass effect, agent CLIs to install, default agent and Claude model, and no swipe navigation in Chrome |
 
-The theme, glass effect, default agent and Claude model are applied once, and again only when they change here, so
+The theme, glass effect, default agent, Claude model and BlueFerry settings are applied once, and again only when they change here, so
 an update doesn't undo a different choice made on one machine.
 
 Configs are symlinked, so editing the live file edits the repo. Run `install.sh` again after adding
