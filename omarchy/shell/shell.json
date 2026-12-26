@@ -55,6 +55,9 @@
         },
         {
           "id": "omarchy.power"
+        },
+        {
+          "id": "io.github.erikwb.blueferry"
         }
       ],
       "tray": [

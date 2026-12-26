@@ -21,7 +21,13 @@ if has claude && ! grep -qs '"omarchy-computer-use@omarchy-computer-use"' "$HOME
     echo "  FAIL  could not install the Claude Code computer-use plugin"
 fi
 
-# After the plugin, because enabling it writes to shell.json.
+# BlueFerry's bar panel. The app itself is installed by blueferry.sh, below.
+if [ ! -d "$HOME/.config/omarchy/plugins/io.github.erikwb.blueferry" ]; then
+  omarchy plugin add https://github.com/erikwb/omarchy-blueferry.git --enable --yes ||
+    echo "  FAIL  could not install the BlueFerry bar panel"
+fi
+
+# After the plugins, because enabling them writes to shell.json.
 link "$DOTFILES/omarchy/hypr/input.lua" "$HOME/.config/hypr/input.lua"
 mkdir -p "$HOME/Documents/Screenshots"
 mkdir -p "$HOME/.config/uwsm/env.d"
