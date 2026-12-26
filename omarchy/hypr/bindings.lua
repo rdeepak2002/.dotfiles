@@ -51,3 +51,19 @@ o.bind("CTRL + SHIFT + code:13", "Screenshot", "omarchy-capture-screenshot")
 -- The rule lets the screensaver, and nothing else, show above the lock screen.
 o.bind("SUPER + ALT + ESCAPE", "Lock with screensaver", '"$HOME/.dotfiles/omarchy/lock-screensaver.sh"')
 hl.layer_rule({ match = { namespace = "^org\\.omarchy\\.screensaver$" }, above_lock = 1 })
+
+-- Option+Backspace deletes the previous word, like macOS. Most apps use
+-- Ctrl+Backspace for that. Terminals already understand Alt+Backspace, so they
+-- get it unchanged. Holding the keys keeps deleting.
+local function delete_previous_word()
+  local mods = "CTRL"
+  local window = hl.get_active_window()
+  for _, tag in ipairs(window and window.tags or {}) do
+    if tag:gsub("%*$", "") == "terminal" then
+      mods = "ALT"
+    end
+  end
+  hl.dispatch(hl.dsp.send_key_state({ mods = mods, key = "BackSpace", state = "down" }))
+  hl.dispatch(hl.dsp.send_key_state({ mods = mods, key = "BackSpace", state = "up" }))
+end
+o.bind("ALT + BACKSPACE", "Delete previous word", delete_previous_word, { repeating = true })
