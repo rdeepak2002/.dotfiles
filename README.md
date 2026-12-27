@@ -51,6 +51,7 @@ Updates only go one way. To publish your own changes, commit and push from `~/.d
 | `omarchy/hypr/bindings.lua` | Omarchy | Extra keyboard shortcuts, and Option with Backspace or the arrows to edit by word, as on macOS |
 | `omarchy/dbus-services/` | Omarchy | Stops a portal crash each time the agents' desktop closes |
 | `omarchy/usb-wake.sh`, `omarchy/udev/` | Omarchy | Lets USB hubs and keyboards wake the computer, so a closed laptop comes back on an external monitor. Needs `sudo` once |
+| `omarchy/usb-boot.sh`, `omarchy/mkinitcpio/` | Omarchy | On Apple Silicon, lets a keyboard on a USB-C hub or dock type the disk password at startup. Needs `sudo` once |
 | `omarchy/blueferry.sh` | Omarchy | Installs [BlueFerry](https://github.com/erikwb/blueferry), for iMessage and SMS from an iPhone over Bluetooth. Needs `sudo` once, then pair the iPhone in the app. `omarchy/install.sh` adds its bar panel |
 | `omarchy/blueferry-settings.json` | Omarchy | BlueFerry's notification and media choices. Never add the rest of its settings file, which has the iPhone's address |
 | `omarchy/session-restore/` | Omarchy | Reopens apps, window layouts, browser tabs and agent sessions after a restart or crash. See [below](#session-restore) |

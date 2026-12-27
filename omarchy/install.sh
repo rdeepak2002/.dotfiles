@@ -55,6 +55,7 @@ systemctl --user daemon-reload
 once session-restore on systemctl --user enable --now --quiet session-restore.service
 
 "$DOTFILES/omarchy/usb-wake.sh" || echo "  FAIL  could not turn on USB wake"
+"$DOTFILES/omarchy/usb-boot.sh" || echo "  FAIL  could not turn on USB at the disk password prompt"
 "$DOTFILES/omarchy/blueferry.sh" || echo "  FAIL  could not install BlueFerry"
 if [ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]; then
   hyprctl reload >/dev/null
