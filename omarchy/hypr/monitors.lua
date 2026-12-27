@@ -42,6 +42,18 @@
 -- Matched by name, so it works on any port.
 hl.monitor({ output = "desc:Samsung Electric Company Odyssey G95NC", mode = "maxwidth", position = "auto", scale = "auto" })
 
+-- The same for the port it is in. A scale chosen in the panel is applied to the
+-- port, and without this it would bring back the preferred, stretched mode.
+local function widest(monitor)
+  if monitor and (monitor.description or ""):find("Odyssey G95NC", 1, true) then
+    hl.monitor({ output = monitor.name, mode = "maxwidth", position = "auto", scale = "auto" })
+  end
+end
+for _, monitor in ipairs(hl.get_monitors()) do
+  widest(monitor)
+end
+hl.on("monitor.added", widest)
+
 -- 14px text while that monitor is connected (Omarchy's default is 12px).
 for _, event in ipairs({ "hyprland.start", "config.reloaded", "monitor.added", "monitor.removed" }) do
   hl.on(event, function()
