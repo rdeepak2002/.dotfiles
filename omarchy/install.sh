@@ -14,6 +14,9 @@ if [ ! -d "$CU_DIR" ]; then
 fi
 if [ -d "$CU_DIR" ]; then
   link "$CU_DIR/skills/computer-use" "$HOME/.codex/skills/computer-use"
+  # Agents work on a hidden workspace, so their desktop doesn't pop up over my windows.
+  "$CU_DIR/bin/agentdesk" config set start_hidden true >/dev/null ||
+    echo "  FAIL  could not keep the agents' desktop hidden"
 fi
 if has claude && ! grep -qs '"omarchy-computer-use@omarchy-computer-use"' "$HOME/.claude/plugins/installed_plugins.json"; then
   { claude plugin marketplace add "$CU_REPO" &&

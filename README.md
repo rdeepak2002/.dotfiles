@@ -79,6 +79,7 @@ Removing an entry does not unregister it; use `claude mcp remove` or `codex mcp 
 
 `agentdesk` is listed for Codex only because Claude Code gets it from a plugin, which
 `omarchy/install.sh` installs.
+The agents' desktop starts on a hidden workspace; `agentdesk show` or the plugin's bar widget brings it up.
 
 ## After installing on a new machine
 
