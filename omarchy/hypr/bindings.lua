@@ -52,18 +52,27 @@ o.bind("CTRL + SHIFT + code:13", "Screenshot", "omarchy-capture-screenshot")
 o.bind("SUPER + ALT + ESCAPE", "Lock with screensaver", '"$HOME/.dotfiles/omarchy/lock-screensaver.sh"')
 hl.layer_rule({ match = { namespace = "^org\\.omarchy\\.screensaver$" }, above_lock = 1 })
 
--- Option+Backspace deletes the previous word, like macOS. Most apps use
--- Ctrl+Backspace for that. Terminals already understand Alt+Backspace, so they
--- get it unchanged. Holding the keys keeps deleting.
-local function delete_previous_word()
-  local mods = "CTRL"
-  local window = hl.get_active_window()
-  for _, tag in ipairs(window and window.tags or {}) do
-    if tag:gsub("%*$", "") == "terminal" then
-      mods = "ALT"
+-- Edit by word with Option, like macOS: Option+Backspace deletes the previous
+-- word, Option+Left/Right move by a word, and adding Shift selects. Most apps
+-- use Control for these, and Alt+Left/Right would go back and forward in
+-- Chrome's history. Terminals already understand Alt, so they get it unchanged.
+-- Holding the keys repeats.
+local function word_key(key, extra_mods)
+  return function()
+    local mods = "CTRL"
+    local window = hl.get_active_window()
+    for _, tag in ipairs(window and window.tags or {}) do
+      if tag:gsub("%*$", "") == "terminal" then
+        mods = "ALT"
+      end
     end
+    mods = mods .. (extra_mods or "")
+    hl.dispatch(hl.dsp.send_key_state({ mods = mods, key = key, state = "down" }))
+    hl.dispatch(hl.dsp.send_key_state({ mods = mods, key = key, state = "up" }))
   end
-  hl.dispatch(hl.dsp.send_key_state({ mods = mods, key = "BackSpace", state = "down" }))
-  hl.dispatch(hl.dsp.send_key_state({ mods = mods, key = "BackSpace", state = "up" }))
 end
-o.bind("ALT + BACKSPACE", "Delete previous word", delete_previous_word, { repeating = true })
+o.bind("ALT + BACKSPACE", "Delete previous word", word_key("BackSpace"), { repeating = true })
+o.bind("ALT + LEFT", "Move back a word", word_key("Left"), { repeating = true })
+o.bind("ALT + RIGHT", "Move forward a word", word_key("Right"), { repeating = true })
+o.bind("ALT + SHIFT + LEFT", "Select back a word", word_key("Left", " SHIFT"), { repeating = true })
+o.bind("ALT + SHIFT + RIGHT", "Select forward a word", word_key("Right", " SHIFT"), { repeating = true })

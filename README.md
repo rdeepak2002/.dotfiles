@@ -48,7 +48,7 @@ Updates only go one way. To publish your own changes, commit and push from `~/.d
 | `omarchy/backgrounds` | Omarchy | Extra wallpapers for a theme |
 | `omarchy/hypr/after-toggles.lua` | Omarchy | Solid websites, pictures and videos; glassy Google search and new tabs; the agents' desktop is tiled |
 | `omarchy/uwsm-screenshots.sh` | Omarchy | Saves screenshots to `~/Documents/Screenshots` |
-| `omarchy/hypr/bindings.lua` | Omarchy | Extra keyboard shortcuts, and Option+Backspace to delete a word |
+| `omarchy/hypr/bindings.lua` | Omarchy | Extra keyboard shortcuts, and Option with Backspace or the arrows to edit by word, as on macOS |
 | `omarchy/dbus-services/` | Omarchy | Stops a portal crash each time the agents' desktop closes |
 | `omarchy/usb-wake.sh`, `omarchy/udev/` | Omarchy | Lets USB hubs and keyboards wake the computer, so a closed laptop comes back on an external monitor. Needs `sudo` once |
 | `omarchy/blueferry.sh` | Omarchy | Installs [BlueFerry](https://github.com/erikwb/blueferry), for iMessage and SMS from an iPhone over Bluetooth. Needs `sudo` once, then pair the iPhone in the app. `omarchy/install.sh` adds its bar panel |
