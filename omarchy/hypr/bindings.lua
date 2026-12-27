@@ -41,6 +41,12 @@ hl.unbind("SUPER + BACKSPACE")
 hl.unbind("SUPER + SHIFT + BACKSPACE")
 hl.unbind("SUPER + CTRL + BACKSPACE")
 
+-- No shortcuts for monitor scaling, which are easy to hit by accident. The
+-- monitor panel in the top bar still changes it.
+local slash = require("default.hypr.keyboard").key("SLASH")
+hl.unbind("SUPER + " .. slash)
+hl.unbind("SUPER + ALT + " .. slash)
+
 -- Every screenshot goes to ~/Documents/Screenshots and the clipboard.
 hl.env("OMASNAP_SCREENSHOT_DIR", os.getenv("HOME") .. "/Documents/Screenshots")
 
