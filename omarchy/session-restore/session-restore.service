@@ -1,0 +1,15 @@
+[Unit]
+Description=Reopen apps, layouts and agent sessions after a restart or crash
+After=graphical-session.target
+PartOf=graphical-session.target
+ConditionEnvironment=WAYLAND_DISPLAY
+
+[Service]
+ExecStart=/usr/bin/python3 %h/.dotfiles/omarchy/session-restore/session-restore.py watch
+Restart=on-failure
+RestartSec=3
+# The apps it opens must outlive it.
+KillMode=process
+
+[Install]
+WantedBy=graphical-session.target

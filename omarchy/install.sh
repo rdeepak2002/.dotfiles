@@ -47,6 +47,13 @@ link "$DOTFILES/omarchy/nvim" "$HOME/.config/nvim"
 link "$DOTFILES/omarchy/menu.jsonc" "$HOME/.config/omarchy/extensions/omarchy-menu.jsonc"
 link "$DOTFILES/omarchy/record-themes.sh" "$HOME/.config/omarchy/hooks/theme-set.d/50-dotfiles"
 link "$DOTFILES/omarchy/shell/shell.json" "$HOME/.config/omarchy/shell.json"
+
+# Reopen apps, layouts and agent sessions after a restart or crash.
+link "$DOTFILES/omarchy/session-restore/session-restore.service" "$HOME/.config/systemd/user/session-restore.service"
+link "$DOTFILES/omarchy/session-restore/browser.conf" "$HOME/.config/systemd/user/omarchy-browser-prewarm.service.d/session-restore.conf"
+systemctl --user daemon-reload
+once session-restore on systemctl --user enable --now --quiet session-restore.service
+
 "$DOTFILES/omarchy/usb-wake.sh" || echo "  FAIL  could not turn on USB wake"
 "$DOTFILES/omarchy/blueferry.sh" || echo "  FAIL  could not install BlueFerry"
 if [ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]; then

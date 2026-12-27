@@ -53,6 +53,7 @@ Updates only go one way. To publish your own changes, commit and push from `~/.d
 | `omarchy/usb-wake.sh`, `omarchy/udev/` | Omarchy | Lets USB hubs and keyboards wake the computer, so a closed laptop comes back on an external monitor. Needs `sudo` once |
 | `omarchy/blueferry.sh` | Omarchy | Installs [BlueFerry](https://github.com/erikwb/blueferry), for iMessage and SMS from an iPhone over Bluetooth. Needs `sudo` once, then pair the iPhone in the app. `omarchy/install.sh` adds its bar panel |
 | `omarchy/blueferry-settings.json` | Omarchy | BlueFerry's notification and media choices. Never add the rest of its settings file, which has the iPhone's address |
+| `omarchy/session-restore/` | Omarchy | Reopens apps, window layouts, browser tabs and agent sessions after a restart or crash. See [below](#session-restore) |
 | `omarchy/lock-screensaver.sh` | Omarchy | Super+Alt+Escape: lock with the screensaver playing on top |
 | `omarchy/nvim/` | Omarchy | Neovim config, based on Omarchy's LazyVim setup. It follows the current theme |
 | `omarchy/shell/shell.json` | Omarchy | Bar and dock layout |
@@ -66,6 +67,30 @@ an update doesn't undo a different choice made on one machine.
 
 Configs are symlinked, so editing the live file edits the repo. Run `install.sh` again after adding
 a skill or changing `mcp.json`.
+
+## Session restore
+
+On Omarchy, `session-restore.service` saves the open windows every few seconds, and reopens them at the
+next login or after Hyprland crashes: apps, web apps, workspaces, splits and sizes, groups, floating windows, and
+browser windows with their tabs. Terminals reopen in the same folder. Claude Code and Codex resume the
+same conversation, but wait for you before doing anything; Grok, Agy and Muse continue their latest one.
+
+- Of other terminal programs, only ones that are safe to start twice come back, such as `nvim`, `btop`
+  and `ssh`. The list is `RERUN` in `session-restore.py`.
+- Ghostty tabs and splits come back as separate windows. Scrollback, and unsaved work in apps that don't
+  save it themselves, are lost.
+- A window has to be closed for 10 seconds before it is forgotten.
+- After three restores in a row that end in a crash, it starts empty instead.
+
+| | |
+|---|---|
+| See what would be reopened | `~/.dotfiles/omarchy/session-restore/session-restore.py status` |
+| Reopen an earlier session | `~/.dotfiles/omarchy/session-restore/session-restore.py restore <file>`, from `~/.local/state/session-restore/history` |
+| See the log | `journalctl --user -u session-restore` |
+| Turn off | `systemctl --user disable --now session-restore` |
+
+The saved session stays in `~/.local/state/session-restore` on that machine. It holds folder names,
+session ids and browser tabs, so never add it here.
 
 ## Adding an MCP server
 
