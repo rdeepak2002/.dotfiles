@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Blender from its Fedora container (see Containerfile), run like a normal app:
+# as you, with your files, screen, sound and GPU, and its settings in ~/.config.
+set -eu
+
+IMAGE=localhost/dotfiles-blender
+HERE="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+args=(--rm --init --userns keep-id --security-opt label=disable --network host --ipc host
+  --hostname "$(uname -n)" --workdir "$PWD" --device /dev/dri
+  --env HOME --env USER --env LANG --env XDG_CURRENT_DESKTOP --env XDG_SESSION_TYPE)
+
+# Hidden folders in $HOME come along too; everything else keeps its own path.
+for dir in "$HOME" /tmp /run/media /mnt; do
+  [ -d "$dir" ] && args+=(--volume "$dir:$dir")
+done
+for dir in /usr/share/fonts /usr/share/icons /usr/share/omarchy /etc/localtime; do
+  [ -e "$dir" ] && args+=(--volume "$dir:$dir:ro")
+done
+args+=(--volume /usr/lib:/run/host/lib:ro --volume /usr/share/vulkan/icd.d:/run/host/icd.d:ro
+  --volume "$HERE/with-host-gpu.sh:/run/host/with-gpu:ro" --tmpfs /run/gpu:mode=1777)
+if [ -d "${XDG_RUNTIME_DIR:-}" ]; then
+  args+=(--volume "$XDG_RUNTIME_DIR:$XDG_RUNTIME_DIR" --env XDG_RUNTIME_DIR --env WAYLAND_DISPLAY
+    --env DBUS_SESSION_BUS_ADDRESS --env XCURSOR_THEME --env XCURSOR_SIZE)
+fi
+case "$PWD/" in
+  "$HOME"/*|/tmp/*|/run/media/*|/mnt/*) ;;
+  *) args+=(--volume "$PWD:$PWD") ;;
+esac
+while IFS='=' read -r name _; do
+  case "$name" in BLENDER_*) args+=(--env "$name") ;; esac
+done < <(env)
+[ -t 0 ] && [ -t 1 ] && args+=(--tty)
+
+exec podman run --interactive "${args[@]}" "$IMAGE" /run/host/with-gpu blender "$@"

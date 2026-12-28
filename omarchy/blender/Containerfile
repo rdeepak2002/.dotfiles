@@ -1,0 +1,8 @@
+# Blender publishes no ARM build for Linux, but Fedora does, and it is made to
+# run on Apple Silicon too. bin/blender runs it like any other app.
+FROM registry.fedoraproject.org/fedora:45
+LABEL dotfiles=blender
+RUN dnf -y --setopt=install_weak_deps=False install \
+      blender mesa-dri-drivers mesa-vulkan-drivers mesa-libEGL mesa-libGL \
+      libwayland-cursor libdecor libxkbcommon pipewire-pulseaudio xdg-utils vulkan-tools glibc-langpack-en \
+  && dnf clean all

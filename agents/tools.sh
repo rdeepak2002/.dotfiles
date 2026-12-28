@@ -75,7 +75,12 @@ else
   build="$(mktemp -d)"
   if git clone -q --depth 1 --branch "$BLENDER_MCP" https://projects.blender.org/lab/blender_mcp.git "$build/src" 2>/dev/null &&
     "$blender" --command extension build --source-dir "$build/src/addon/blender_mcp_addon" --output-filepath "$build/mcp.zip" >/dev/null 2>&1 &&
-    "$blender" --command extension install-file --repo user_default --enable "$build/mcp.zip" >/dev/null 2>&1
+    "$blender" --command extension install-file --repo user_default --enable "$build/mcp.zip" >/dev/null 2>&1 &&
+    "$blender" --background --python-exit-code 1 --python-expr '
+import bpy
+# The add-on only starts its server, on this computer, with online access allowed.
+bpy.context.preferences.system.use_online_access = True
+bpy.ops.wm.save_userpref()' >/dev/null 2>&1
   then
     mkdir -p "${stamp%/*}" && echo "$BLENDER_MCP" > "$stamp"
     echo "  added Blender add-on"

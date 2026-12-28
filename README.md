@@ -52,6 +52,7 @@ Updates only go one way. To publish your own changes, commit and push from `~/.d
 | `omarchy/hypr/bindings.lua` | Omarchy | Extra keyboard shortcuts, and Option or Control with the arrows to move by word or line, as on macOS |
 | `omarchy/dbus-services/` | Omarchy | Stops a portal crash each time the agents' desktop closes |
 | `omarchy/usb-wake.sh`, `omarchy/udev/` | Omarchy | Lets USB hubs and keyboards wake the computer, so a closed laptop comes back on an external monitor. Needs `sudo` once |
+| `omarchy/blender/` | Omarchy | Blender. On ARM, which Arch has no package for, it runs from a Fedora container; `omarchy/blender/install.sh --update` gets the newest version |
 | `omarchy/usb-boot.sh`, `omarchy/mkinitcpio/` | Omarchy | On Apple Silicon, lets a keyboard on a USB-C hub or dock type the disk password at startup. Needs `sudo` once |
 | `omarchy/blueferry.sh` | Omarchy | Installs [BlueFerry](https://github.com/erikwb/blueferry), for iMessage and SMS from an iPhone over Bluetooth. Needs `sudo` once, then pair the iPhone in the app. `omarchy/install.sh` adds its bar panel |
 | `omarchy/blueferry-settings.json` | Omarchy | BlueFerry's notification and media choices. Never add the rest of its settings file, which has the iPhone's address |
@@ -109,7 +110,7 @@ Removing an entry does not unregister it; use `claude mcp remove` or `codex mcp 
 The agents' desktop starts on a hidden workspace; `agentdesk show` or the plugin's bar widget brings it up.
 
 `blender` needs `uv` and Blender 5.1 or newer. `agents/tools.sh` installs its add-on once Blender is there;
-with Blender open, start the server from the add-on's preferences, or turn on auto-start there.
+the server starts with Blender. On macOS, install Blender first: `brew install --cask blender`.
 GitHub has no server for Claude Code, which uses `gh`.
 
 ## After installing on a new machine
