@@ -2,8 +2,8 @@
   "agentdesk": {
     "platforms": ["omarchy"],
     "agents": ["codex"],
-    "command": "python3",
-    "args": ["$HOME/.config/omarchy/plugins/io.github.enricofranke.omarchy-computer-use/bin/agentdesk", "mcp"]
+    "command": "bash",
+    "args": ["$HOME/.dotfiles/omarchy/agentdesk-mcp.sh"]
   },
   "blender": {
     "command": "uvx",
