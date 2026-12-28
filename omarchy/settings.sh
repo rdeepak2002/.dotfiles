@@ -20,6 +20,7 @@ cli_package() {
 }
 cli_package gws googleworkspace-cli
 cli_package aws aws-cli-v2
+cli_package age age
 
 # No two-finger swipe for back and forward in Chrome and Chromium. The files are
 # edited, not linked, because Omarchy adds flags for each machine's hardware.

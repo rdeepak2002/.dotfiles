@@ -36,6 +36,7 @@ Updates only go one way. To publish your own changes, commit and push from `~/.d
 
 | Path | Used on | What it is |
 |---|---|---|
+| `secrets.sh` | everywhere | Shares keys between machines, encrypted, through a private repo. See [below](#shared-keys) |
 | `agents/AGENTS.md` | everywhere | Global rules for both Claude Code and Codex |
 | `agents/skills/<name>/SKILL.md` | everywhere | Skills for both agents |
 | `agents/mcp.json` | everywhere | MCP servers for both agents |
@@ -123,7 +124,7 @@ In Claude Code, `/mcp` signs in to Figma, Supabase and Vercel; Codex uses its Ch
 On macOS, get both tools with `brew install googleworkspace-cli awscli`.
 
 `gws` needs a Google Cloud OAuth client of your own (type: desktop app) saved as
-`~/.config/gws/client_secret.json`, with the APIs it uses turned on in that project. Then sign in with
+`~/.config/gws/client_secret.json` (mine is in the [shared keys](#shared-keys)), with the APIs it uses turned on in that project. Then sign in with
 only the access it needs (full Drive access includes creating, editing and sharing files):
 
 ```bash
@@ -131,8 +132,22 @@ b=https://www.googleapis.com/auth
 gws auth login --scopes "$b/drive,$b/gmail.modify,$b/calendar,$b/documents,$b/spreadsheets,$b/presentations,$b/tasks,$b/forms.body,$b/forms.responses.readonly"
 ```
 
+## Shared keys
+
+`secrets.sh` keeps keys in the private repo `dotfiles-secrets`, encrypted with [age](https://age-encryption.org).
+In a terminal, `install.sh` asks about each one and uses none without a yes, so on a work machine say no
+and set up that account instead. The first yes on a machine asks for the passphrase, which is in my password manager.
+
+```bash
+~/.dotfiles/secrets.sh add ~/.config/example/key.json "Example, personal account"
+~/.dotfiles/secrets.sh list
+```
+
+Store app keys and API keys, not logins: sign in separately on each machine, so that one can be cut off alone.
+On macOS, `brew install age` first.
+
 ## Not included
 
-- **Secrets.** This repo is public. Keep tokens out of it, `mcp.json` included.
+- **Secrets.** This repo is public. Keep tokens out of it, `mcp.json` included; use `secrets.sh`.
 - **Account connectors** (Gmail, Figma, Supabase and so on). They belong to the claude.ai and ChatGPT
   accounts, and come back when you sign in.

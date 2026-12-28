@@ -59,6 +59,9 @@ else
   echo "  skip  python3 is not installed"
 fi
 
+echo "Shared keys"
+"$DOTFILES/secrets.sh" sync || true
+
 echo "Agent plugins and skills"
 "$DOTFILES/agents/tools.sh" || echo "  FAIL  some agent plugins or skills were not installed"
 
