@@ -12,6 +12,10 @@ for cli in $CLIS; do
   omarchy install ai cli --check "$cli" || omarchy install ai cli "$cli" || echo "  FAIL  could not install $cli"
 done
 has gh || omarchy-pkg-add-curated github-cli || echo "  FAIL  could not install gh"
+if ! has gws; then
+  if [ -t 0 ] || sudo -n true 2>/dev/null; then omarchy pkg add googleworkspace-cli || echo "  FAIL  could not install gws"
+  else echo "  skip  gws needs sudo: run omarchy pkg add googleworkspace-cli in a terminal"; fi
+fi
 
 # No two-finger swipe for back and forward in Chrome and Chromium. The files are
 # edited, not linked, because Omarchy adds flags for each machine's hardware.

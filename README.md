@@ -39,6 +39,7 @@ Updates only go one way. To publish your own changes, commit and push from `~/.d
 | `agents/AGENTS.md` | everywhere | Global rules for both Claude Code and Codex |
 | `agents/skills/<name>/SKILL.md` | everywhere | Skills for both agents |
 | `agents/mcp.json` | everywhere | MCP servers for both agents |
+| `agents/tools.sh` | everywhere | Official plugins (Figma, Supabase, Vercel, GitHub), Google Workspace skills for `gws`, and the Blender add-on |
 | `omarchy/skills/<name>/SKILL.md` | Omarchy | Skills that only make sense on Omarchy |
 | `omarchy/skills/keep-awake/` | Omarchy | Skill that keeps the laptop running with the lid closed, for a set time or until turned off |
 | `omarchy/hypr/input.lua` | Omarchy | Pointer speed, touchpad scrolling, no tap to click, Control and Command swapped on the MacBook keyboard, and swipe gestures turned off |
@@ -107,10 +108,18 @@ Removing an entry does not unregister it; use `claude mcp remove` or `codex mcp 
 `omarchy/install.sh` installs.
 The agents' desktop starts on a hidden workspace; `agentdesk show` or the plugin's bar widget brings it up.
 
+`blender` needs `uv` and Blender 5.1 or newer. `agents/tools.sh` installs its add-on once Blender is there;
+with Blender open, start the server from the add-on's preferences, or turn on auto-start there.
+GitHub has no server for Claude Code, which uses `gh`.
+
 ## After installing on a new machine
 
 Sign in to what can't be stored here: `claude`, `codex`, the other agent CLIs, `gh auth login`,
 and `omarchy setup git` for your Git name and email.
+
+In Claude Code, `/mcp` signs in to Figma, Supabase and Vercel; Codex uses its ChatGPT connectors.
+`gws` needs a Google Cloud OAuth client of your own (type: desktop app) saved as
+`~/.config/gws/client_secret.json`, then `gws auth login -s drive,gmail,calendar,docs,sheets,slides,tasks`.
 
 ## Not included
 

@@ -4,5 +4,9 @@
     "agents": ["codex"],
     "command": "python3",
     "args": ["$HOME/.config/omarchy/plugins/io.github.enricofranke.omarchy-computer-use/bin/agentdesk", "mcp"]
+  },
+  "blender": {
+    "command": "uvx",
+    "args": ["--from", "git+https://projects.blender.org/lab/blender_mcp.git@v1.0.3#subdirectory=mcp", "blender-mcp"]
   }
 }

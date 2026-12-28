@@ -59,6 +59,9 @@ else
   echo "  skip  python3 is not installed"
 fi
 
+echo "Agent plugins and skills"
+"$DOTFILES/agents/tools.sh" || echo "  FAIL  some agent plugins or skills were not installed"
+
 if [ -z "${DOTFILES_UPDATING:-}" ] && [ -z "${DOTFILES_NO_AUTOUPDATE:-}" ]; then
   echo "Automatic updates"
   . "$DOTFILES/autoupdate.sh"
