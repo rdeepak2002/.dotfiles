@@ -3,7 +3,7 @@
 # Run by install.sh; skips what is already there. Works with bash 3.2 (macOS).
 set -u
 
-CLAUDE_PLUGINS="figma supabase vercel"         # from claude-plugins-official
+CLAUDE_PLUGINS="figma supabase vercel aws-core" # from claude-plugins-official
 CODEX_PLUGINS="figma supabase vercel github"   # from openai-curated-remote
 GWS_VERSION=v0.22.5
 GWS_SKILLS="gws-shared gws-drive gws-docs gws-sheets gws-slides gws-gmail gws-calendar gws-tasks gws-forms gws-people gws-meet"
@@ -48,6 +48,17 @@ $id "*) echo "  ok    plugin $plugin (codex)"; continue ;; esac
     if codex plugin add "$id" </dev/null >/dev/null 2>&1; then echo "  added plugin $plugin (codex)"
     else echo "  FAIL  plugin $plugin (codex): sign in to codex first"; fi
   done
+fi
+
+# AWS: Codex gets the plugin from AWS's own marketplace.
+if has codex; then
+  if codex plugin list 2>/dev/null </dev/null | grep -q '^aws-core@agent-toolkit-for-aws .*installed, enabled'; then
+    echo "  ok    plugin aws-core (codex)"
+  elif { codex plugin marketplace add aws/agent-toolkit-for-aws; codex plugin add aws-core@agent-toolkit-for-aws; } </dev/null >/dev/null 2>&1; then
+    echo "  added plugin aws-core (codex)"
+  else
+    echo "  FAIL  plugin aws-core (codex)"
+  fi
 fi
 
 # Google Workspace: skills for the gws command. Codex's go in ~/.agents/skills.

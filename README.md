@@ -39,7 +39,7 @@ Updates only go one way. To publish your own changes, commit and push from `~/.d
 | `agents/AGENTS.md` | everywhere | Global rules for both Claude Code and Codex |
 | `agents/skills/<name>/SKILL.md` | everywhere | Skills for both agents |
 | `agents/mcp.json` | everywhere | MCP servers for both agents |
-| `agents/tools.sh` | everywhere | Official plugins (Figma, Supabase, Vercel, GitHub), Google Workspace skills for `gws`, and the Blender add-on |
+| `agents/tools.sh` | everywhere | Official plugins (Figma, Supabase, Vercel, GitHub, AWS), Google Workspace skills for `gws`, and the Blender add-on |
 | `omarchy/skills/<name>/SKILL.md` | Omarchy | Skills that only make sense on Omarchy |
 | `omarchy/skills/keep-awake/` | Omarchy | Skill that keeps the laptop running with the lid closed, for a set time or until turned off |
 | `omarchy/hypr/input.lua` | Omarchy | Pointer speed, touchpad scrolling, no tap to click, Control and Command swapped on the MacBook keyboard, and swipe gestures turned off |
@@ -119,8 +119,17 @@ Sign in to what can't be stored here: `claude`, `codex`, the other agent CLIs, `
 and `omarchy setup git` for your Git name and email.
 
 In Claude Code, `/mcp` signs in to Figma, Supabase and Vercel; Codex uses its ChatGPT connectors.
+`aws login` signs in to AWS in the browser; the agents use that login.
+On macOS, get both tools with `brew install googleworkspace-cli awscli`.
+
 `gws` needs a Google Cloud OAuth client of your own (type: desktop app) saved as
-`~/.config/gws/client_secret.json`, then `gws auth login -s drive,gmail,calendar,docs,sheets,slides,tasks`.
+`~/.config/gws/client_secret.json`, with the APIs it uses turned on in that project. Then sign in with
+only the access it needs (full Drive access includes creating, editing and sharing files):
+
+```bash
+b=https://www.googleapis.com/auth
+gws auth login --scopes "$b/drive,$b/gmail.modify,$b/calendar,$b/documents,$b/spreadsheets,$b/presentations,$b/tasks,$b/forms.body,$b/forms.responses.readonly"
+```
 
 ## Not included
 

@@ -12,10 +12,14 @@ for cli in $CLIS; do
   omarchy install ai cli --check "$cli" || omarchy install ai cli "$cli" || echo "  FAIL  could not install $cli"
 done
 has gh || omarchy-pkg-add-curated github-cli || echo "  FAIL  could not install gh"
-if ! has gws; then
-  if [ -t 0 ] || sudo -n true 2>/dev/null; then omarchy pkg add googleworkspace-cli || echo "  FAIL  could not install gws"
-  else echo "  skip  gws needs sudo: run omarchy pkg add googleworkspace-cli in a terminal"; fi
-fi
+# cli_package <command> <package>
+cli_package() {
+  has "$1" && return
+  if [ -t 0 ] || sudo -n true 2>/dev/null; then omarchy pkg add "$2" || echo "  FAIL  could not install $1"
+  else echo "  skip  $1 needs sudo: run omarchy pkg add $2 in a terminal"; fi
+}
+cli_package gws googleworkspace-cli
+cli_package aws aws-cli-v2
 
 # No two-finger swipe for back and forward in Chrome and Chromium. The files are
 # edited, not linked, because Omarchy adds flags for each machine's hardware.
