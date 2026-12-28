@@ -58,6 +58,7 @@ Updates only go one way. To publish your own changes, commit and push from `~/.d
 | `omarchy/blueferry.sh` | Omarchy | Installs [BlueFerry](https://github.com/erikwb/blueferry), for iMessage and SMS from an iPhone over Bluetooth. Needs `sudo` once, then pair the iPhone in the app. `omarchy/install.sh` adds its bar panel |
 | `omarchy/blueferry-settings.json` | Omarchy | BlueFerry's notification and media choices. Never add the rest of its settings file, which has the iPhone's address |
 | `omarchy/session-restore/` | Omarchy | Reopens apps, window layouts, browser tabs and agent sessions after a restart or crash. See [below](#session-restore) |
+| `omarchy/ssh/hermes.conf` | Omarchy | `ssh hermes` opens the Hermes agent's server over Tailscale. A new machine makes its own key, which has to be added on the server once |
 | `omarchy/lock-screensaver.sh` | Omarchy | Super+Alt+Escape: lock with the screensaver playing on top |
 | `omarchy/nvim/` | Omarchy | Neovim config, based on Omarchy's LazyVim setup. It follows the current theme |
 | `omarchy/shell/shell.json` | Omarchy | Bar and dock layout |

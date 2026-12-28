@@ -48,6 +48,19 @@ link "$DOTFILES/omarchy/menu.jsonc" "$HOME/.config/omarchy/extensions/omarchy-me
 link "$DOTFILES/omarchy/record-themes.sh" "$HOME/.config/omarchy/hooks/theme-set.d/50-dotfiles"
 link "$DOTFILES/omarchy/shell/shell.json" "$HOME/.config/omarchy/shell.json"
 
+# `ssh hermes`. Each machine has its own key, which the server must be told about once.
+mkdir -p -m 700 "$HOME/.ssh"
+link "$DOTFILES/omarchy/ssh/hermes.conf" "$HOME/.ssh/config.d/hermes.conf"
+if ! grep -qs '^Include config.d/' "$HOME/.ssh/config"; then
+  { echo 'Include config.d/*.conf'; cat "$HOME/.ssh/config" 2>/dev/null || true; } >"$HOME/.ssh/config.new"
+  chmod 600 "$HOME/.ssh/config.new"
+  mv "$HOME/.ssh/config.new" "$HOME/.ssh/config"
+fi
+if [ ! -f "$HOME/.ssh/hermes_ed25519" ]; then
+  ssh-keygen -q -t ed25519 -N '' -C "$(uname -n)" -f "$HOME/.ssh/hermes_ed25519"
+  echo "  todo  add ~/.ssh/hermes_ed25519.pub to ~/.ssh/authorized_keys on the Hermes server"
+fi
+
 # Reopen apps, layouts and agent sessions after a restart or crash.
 link "$DOTFILES/omarchy/session-restore/session-restore.service" "$HOME/.config/systemd/user/session-restore.service"
 link "$DOTFILES/omarchy/session-restore/browser.conf" "$HOME/.config/systemd/user/omarchy-browser-prewarm.service.d/session-restore.conf"
