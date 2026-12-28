@@ -50,7 +50,7 @@ Updates only go one way. To publish your own changes, commit and push from `~/.d
 | `omarchy/backgrounds` | Omarchy | Extra wallpapers for a theme |
 | `omarchy/hypr/after-toggles.lua` | Omarchy | Solid websites, pictures and videos; glassy Google search and new tabs; the agents' desktop is tiled |
 | `omarchy/uwsm-screenshots.sh` | Omarchy | Saves screenshots to `~/Documents/Screenshots` |
-| `omarchy/hypr/bindings.lua` | Omarchy | Extra keyboard shortcuts, and Option or Control with the arrows to move by word or line, as on macOS |
+| `omarchy/hypr/bindings.lua` | Omarchy | Extra keyboard shortcuts, and Option or Control with the arrows to move by word or line, as on macOS. In Neovim, Control with the arrows resizes splits |
 | `omarchy/dbus-services/` | Omarchy | Stops a portal crash each time the agents' desktop closes |
 | `omarchy/usb-wake.sh`, `omarchy/udev/` | Omarchy | Lets USB hubs and keyboards wake the computer, so a closed laptop comes back on an external monitor. Needs `sudo` once |
 | `omarchy/blender/` | Omarchy | Blender. On ARM, which Arch has no package for, it runs from a Fedora container; `omarchy/blender/install.sh --update` gets the newest version |

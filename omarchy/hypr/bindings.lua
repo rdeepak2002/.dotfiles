@@ -85,13 +85,34 @@ o.bind("ALT + SHIFT + RIGHT", "Select forward a word", word_key("Right", " SHIFT
 
 -- Control+Left/Right go to the start and end of the line, like Command on macOS,
 -- and adding Shift selects. Option moves by word, above.
+-- Neovim gets Control+Left/Right unchanged, since LazyVim resizes splits with them.
+-- It is recognized by the window title set in nvim/lua/config/options.lua.
+local function in_neovim()
+  local window = hl.get_active_window()
+  for _, tag in ipairs(window and window.tags or {}) do
+    if tag:gsub("%*$", "") == "terminal" then
+      return ((window.title or "") .. " "):find("^nvim ") ~= nil
+    end
+  end
+  return false
+end
 local function line_key(key, mods)
   return function()
     hl.dispatch(hl.dsp.send_key_state({ mods = mods or "", key = key, state = "down" }))
     hl.dispatch(hl.dsp.send_key_state({ mods = mods or "", key = key, state = "up" }))
   end
 end
-o.bind("CTRL + LEFT", "Move to the start of the line", line_key("Home"))
-o.bind("CTRL + RIGHT", "Move to the end of the line", line_key("End"))
+local function line_or_resize_key(line, arrow)
+  local move, resize = line_key(line), line_key(arrow, "CTRL")
+  return function()
+    if in_neovim() then
+      resize()
+    else
+      move()
+    end
+  end
+end
+o.bind("CTRL + LEFT", "Move to the start of the line", line_or_resize_key("Home", "Left"), { repeating = true })
+o.bind("CTRL + RIGHT", "Move to the end of the line", line_or_resize_key("End", "Right"), { repeating = true })
 o.bind("CTRL + SHIFT + LEFT", "Select to the start of the line", line_key("Home", "SHIFT"))
 o.bind("CTRL + SHIFT + RIGHT", "Select to the end of the line", line_key("End", "SHIFT"))
