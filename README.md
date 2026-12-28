@@ -48,7 +48,7 @@ Updates only go one way. To publish your own changes, commit and push from `~/.d
 | `omarchy/backgrounds` | Omarchy | Extra wallpapers for a theme |
 | `omarchy/hypr/after-toggles.lua` | Omarchy | Solid websites, pictures and videos; glassy Google search and new tabs; the agents' desktop is tiled |
 | `omarchy/uwsm-screenshots.sh` | Omarchy | Saves screenshots to `~/Documents/Screenshots` |
-| `omarchy/hypr/bindings.lua` | Omarchy | Extra keyboard shortcuts, and Option with Backspace or the arrows to edit by word, as on macOS |
+| `omarchy/hypr/bindings.lua` | Omarchy | Extra keyboard shortcuts, and Option or Control with the arrows to move by word or line, as on macOS |
 | `omarchy/dbus-services/` | Omarchy | Stops a portal crash each time the agents' desktop closes |
 | `omarchy/usb-wake.sh`, `omarchy/udev/` | Omarchy | Lets USB hubs and keyboards wake the computer, so a closed laptop comes back on an external monitor. Needs `sudo` once |
 | `omarchy/usb-boot.sh`, `omarchy/mkinitcpio/` | Omarchy | On Apple Silicon, lets a keyboard on a USB-C hub or dock type the disk password at startup. Needs `sudo` once |

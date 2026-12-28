@@ -82,3 +82,16 @@ o.bind("ALT + LEFT", "Move back a word", word_key("Left"), { repeating = true })
 o.bind("ALT + RIGHT", "Move forward a word", word_key("Right"), { repeating = true })
 o.bind("ALT + SHIFT + LEFT", "Select back a word", word_key("Left", " SHIFT"), { repeating = true })
 o.bind("ALT + SHIFT + RIGHT", "Select forward a word", word_key("Right", " SHIFT"), { repeating = true })
+
+-- Control+Left/Right go to the start and end of the line, like Command on macOS,
+-- and adding Shift selects. Option moves by word, above.
+local function line_key(key, mods)
+  return function()
+    hl.dispatch(hl.dsp.send_key_state({ mods = mods or "", key = key, state = "down" }))
+    hl.dispatch(hl.dsp.send_key_state({ mods = mods or "", key = key, state = "up" }))
+  end
+end
+o.bind("CTRL + LEFT", "Move to the start of the line", line_key("Home"))
+o.bind("CTRL + RIGHT", "Move to the end of the line", line_key("End"))
+o.bind("CTRL + SHIFT + LEFT", "Select to the start of the line", line_key("Home", "SHIFT"))
+o.bind("CTRL + SHIFT + RIGHT", "Select to the end of the line", line_key("End", "SHIFT"))
