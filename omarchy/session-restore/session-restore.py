@@ -33,6 +33,7 @@ HISTORY = STATE / "history"
 BINDINGS = STATE / "terminals.json"
 INSTANCE = STATE / "instance"
 ATTEMPTS = STATE / "attempts"
+NEOVIM = STATE / "nvim"
 
 # Closed windows are forgotten only after this long, because logging out closes
 # every window shortly before the session ends.
@@ -54,7 +55,7 @@ WEB_APP = re.compile(r"(?:chrome|chromium|brave|msedge)-(.+)-(Default|Profile_\d
 
 # Programs that are safe to start again with the same arguments. Anything else
 # running in a terminal is left out, and its shell reopens in the same folder.
-RERUN = {"nvim", "vim", "btop", "htop", "lazygit", "lazydocker", "yazi", "herdr"}
+RERUN = {"vim", "btop", "htop", "lazygit", "lazydocker", "yazi", "herdr"}
 # Options worth keeping when a session is resumed: name -> takes a value.
 CLAUDE_OPTIONS = {
     "--dangerously-skip-permissions": False, "--allow-dangerously-skip-permissions": False,
@@ -112,6 +113,7 @@ def dispatch(*calls):
     answer = run("hyprctl", "eval", code)
     if answer != "ok":
         log("hyprctl:", answer, "for", code)
+    return answer == "ok"
 
 
 def lua(text):
@@ -275,6 +277,29 @@ def ssh(words):
     return shlex.join(words) if hosts == 1 else None
 
 
+def nvim(pid, words):
+    """Neovim keeps a record of what it has open: ../nvim/plugin/session-restore.lua"""
+    words = words[1:]
+    ours = len(words) == 2 and words[0] == "-S" and words[1].startswith(f"{NEOVIM}/")
+    if ours or not any(word.startswith(("-", "+")) for word in words):
+        boot = Path("/proc/sys/kernel/random/boot_id").read_text()[:8]
+        # The one in the terminal is only the screen of another one.
+        for process in (*children(pid), pid):
+            info = stat(process)
+            record = NEOVIM / f"{boot}-{process}-{info[5]}.vim" if info else None
+            if record and record.exists():
+                return shlex.join(["nvim", "-S", str(record)])
+    return shlex.join(["nvim", *words])
+
+
+def forget_neovim():
+    """Delete old records that no saved session mentions."""
+    mentioned = "".join(path.read_text() for path in (SESSION, *HISTORY.glob("*.json")) if path.exists())
+    for record in NEOVIM.glob("*.vim*"):
+        if record.name not in mentioned and time.time() - record.stat().st_mtime > 7 * 86400:
+            record.unlink()
+
+
 def command_of(pid):
     """(folder or None, command) for a program worth bringing back, else None."""
     words = argv(pid)
@@ -290,6 +315,8 @@ def command_of(pid):
         return None, "agy --continue"
     if program == "muse":
         return None, "muse resume --last"
+    if program == "nvim":
+        return None, nvim(pid, words)
     if program in RERUN:
         return None, shlex.join([program, *words[1:]])
     if program == "ssh":
@@ -531,6 +558,7 @@ def watch():
             session = load(SESSION)
             if session and session["windows"]:
                 restored = restore_safely(session)
+        forget_neovim()
         try:
             follow(restored)
         except Gone:
@@ -828,8 +856,11 @@ class Restore:
         before, after = node["parts"]
         dispatch(f"focus({{ {by_address(first_leaf(before)['live'])} }})",
                  f'layout("preselect {"d" if node["axis"] else "r"}")')
-        self.tile(first_leaf(after))
-        dispatch(f'layout("splitratio {node["ratio"]:.4f} exact")')
+        for _ in range(3):
+            self.tile(first_leaf(after))
+            if dispatch(f'layout("splitratio {node["ratio"]:.4f} exact")'):
+                break
+            time.sleep(0.3)  # another window took the focus, or it isn't tiled yet
         self.tile_tree(before)
         self.tile_tree(after)
 

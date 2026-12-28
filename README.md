@@ -79,8 +79,11 @@ next login or after Hyprland crashes: apps, web apps, workspaces, splits and siz
 browser windows with their tabs. Terminals reopen in the same folder. Claude Code and Codex resume the
 same conversation, but wait for you before doing anything; Grok, Agy and Muse continue their latest one.
 
-- Of other terminal programs, only ones that are safe to start twice come back, such as `nvim`, `btop`
-  and `ssh`. The list is `RERUN` in `session-restore.py`.
+- Neovim reopens its files, splits, tabs, cursor positions and file tree, with unsaved edits put back as an
+  edit you can undo. If the file changed in the meantime, the edits go to a separate copy instead, and a
+  message says where. `omarchy/nvim/plugin/session-restore.lua` keeps the record.
+- Of other terminal programs, only ones that are safe to start twice come back, such as `btop` and `ssh`.
+  The list is `RERUN` in `session-restore.py`.
 - Ghostty tabs and splits come back as separate windows. Scrollback, and unsaved work in apps that don't
   save it themselves, are lost.
 - A window has to be closed for 10 seconds before it is forgotten.
