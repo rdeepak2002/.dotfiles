@@ -81,6 +81,12 @@ hl.config({
   },
 })
 
+-- The MX Vertical mouse moves faster than the trackpads. Its name depends on how
+-- it is connected and ends in a number when that name is taken.
+for _, name in ipairs({ "logitech-mx-vertical", "logitech-mx-vertical-1", "mx-vertical-advanced-ergonomic-mouse", "mx-vertical-advanced-ergonomic-mouse-1" }) do
+  hl.device({ name = name, sensitivity = 0.8 }) -- -1.0 to 1.0
+end
+
 -- Swap Control and Command on the MacBook's own keyboard, so Command+C copies
 -- as on macOS. Omarchy's Super shortcuts are then on the Control key. Other
 -- keyboards are not affected.
