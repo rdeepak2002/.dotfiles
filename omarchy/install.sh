@@ -69,6 +69,7 @@ once session-restore on systemctl --user enable --now --quiet session-restore.se
 
 "$DOTFILES/omarchy/usb-wake.sh" || echo "  FAIL  could not turn on USB wake"
 "$DOTFILES/omarchy/usb-boot.sh" || echo "  FAIL  could not turn on USB at the disk password prompt"
+"$DOTFILES/omarchy/bluetooth-privacy.sh" || echo "  FAIL  could not turn off Bluetooth privacy"
 "$DOTFILES/omarchy/blueferry.sh" || echo "  FAIL  could not install BlueFerry"
 "$DOTFILES/omarchy/blender/install.sh" || echo "  FAIL  could not install Blender"
 if [ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]; then

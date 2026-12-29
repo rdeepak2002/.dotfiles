@@ -56,6 +56,7 @@ Updates only go one way. To publish your own changes, commit and push from `~/.d
 | `omarchy/blender/` | Omarchy | Blender. On ARM, which Arch has no package for, it runs from a Fedora container; `omarchy/blender/install.sh --update` gets the newest version |
 | `omarchy/usb-boot.sh`, `omarchy/mkinitcpio/` | Omarchy | On Apple Silicon, lets a keyboard on a USB-C hub or dock type the disk password at startup. Needs `sudo` once |
 | `omarchy/blueferry.sh` | Omarchy | Installs [BlueFerry](https://github.com/erikwb/blueferry), for iMessage and SMS from an iPhone over Bluetooth. Needs `sudo` once, then pair the iPhone in the app. `omarchy/install.sh` adds its bar panel |
+| `omarchy/bluetooth-privacy.sh` | Omarchy | On Apple Silicon, turns off Bluetooth LE privacy, which [crashes the laptop](https://github.com/omacom/linux-aurora/issues/644) while BlueFerry runs. Needs `sudo` once |
 | `omarchy/blueferry-settings.json` | Omarchy | BlueFerry's notification and media choices. Never add the rest of its settings file, which has the iPhone's address |
 | `omarchy/session-restore/` | Omarchy | Reopens apps, window layouts, browser tabs and agent sessions after a restart or crash. See [below](#session-restore) |
 | `omarchy/ssh/hermes.conf` | Omarchy | `ssh hermes` opens the Hermes agent's server over Tailscale. A new machine makes its own key, which has to be added on the server once |
