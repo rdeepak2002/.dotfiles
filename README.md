@@ -66,7 +66,7 @@ Updates only go one way. To publish your own changes, commit and push from `~/.d
 | `omarchy/theme` | Omarchy | Current theme, updated by itself when you switch |
 | `omarchy/themes` | Omarchy | Built-in themes to show in the Theme menu, and extra themes to install |
 | `omarchy/menu.jsonc` | Omarchy | Changes to the Omarchy menu |
-| `omarchy/settings.sh` | Omarchy | Glass effect, agent CLIs to install, default agent and Claude model, and no swipe navigation in Chrome |
+| `omarchy/settings.sh` | Omarchy | Glass effect, agent CLIs to install, default agent and Claude model, no swipe navigation in Chrome, and no crash pop-ups for `probe` test programs |
 
 The theme, glass effect, default agent, Claude model and BlueFerry settings are applied once, and again only when they change here, so
 an update doesn't undo a different choice made on one machine.

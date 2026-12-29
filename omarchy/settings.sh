@@ -94,3 +94,6 @@ once bar-background opaque omarchy bar background opaque
 once default-agent "$DEFAULT_AGENT" set_default_agent
 once claude-model "$CLAUDE_MODEL" set_claude_model
 once blueferry-settings "$BLUEFERRY_SETTINGS" set_blueferry_settings
+# "probe" is the test program agents build to try out code. It crashes on purpose, so no pop-up for it.
+# To undo: omarchy crash mute probe off
+once crash-mute probe omarchy-crash-mute probe
