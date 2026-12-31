@@ -14,6 +14,8 @@ are kept next to the original as `.bak.<timestamp>`.
 
 ## Automatic updates
 
+For a Mac with existing prompts or editor settings, see [Mac LazyVim and limited updates](macos/README.md). That optional six-hour job skips the installer. The following instructions describe the full installer.
+
 Every 6 hours `update.sh` pulls the latest version from GitHub and reinstalls if anything changed.
 That means new commits here run on your machine without asking, so fork the repo if it isn't yours.
 Local edits are never overwritten; if they conflict with an update, the update is skipped.

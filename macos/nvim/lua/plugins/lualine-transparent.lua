@@ -1,0 +1,1 @@
+../../../../omarchy/nvim/lua/plugins/lualine-transparent.lua

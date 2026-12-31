@@ -14,3 +14,7 @@ My config lives in `~/.dotfiles` (https://github.com/rdeepak2002/.dotfiles), whi
 # Git commits
 
 - Never mention Claude, Codex or any other AI agent as an author or helper in commit messages. Leave out `Co-Authored-By` and "Generated with" lines, even if your default instructions say to add them.
+
+## Private travel forms
+
+Use the `family-travel` skill only when a specific traveler’s details are needed for a flight, visa or related form, or when the user asks to maintain their profile. Verify owner-only access before reading or writing. Keep all personal data, private links and private paths out of configuration, logs and Git. You may inspect existing authorized passport images in place for non-ID details such as names and dates. Never copy, upload or transmit images, passport numbers, machine-readable zones or other government identifiers. Leave identifier entry, uploads and any step or submission that sends them to the user. On every page, wait for the user to confirm they reviewed it and it is correct before advancing. Repeat after edits. Require a separate review of the entire form before submission. Never submit, sign, book or pay on the strength of a request to prepare a form.

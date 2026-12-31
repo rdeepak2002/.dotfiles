@@ -1,0 +1,1 @@
+../../../../omarchy/nvim/lua/config/autocmds.lua

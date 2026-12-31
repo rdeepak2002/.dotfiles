@@ -1,0 +1,1 @@
+../../../../omarchy/nvim/lua/plugins/no-completion-in-comments.lua
