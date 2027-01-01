@@ -22,6 +22,7 @@ cli_package gws googleworkspace-cli
 cli_package aws aws-cli-v2
 cli_package age age
 cli_package ninja ninja  # CMake needs it to build C++ modules
+cli_package clangd clang  # C++ autocomplete in Neovim
 
 # No two-finger swipe for back and forward in Chrome and Chromium. The files are
 # edited, not linked, because Omarchy adds flags for each machine's hardware.
