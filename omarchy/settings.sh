@@ -98,3 +98,6 @@ once blueferry-settings "$BLUEFERRY_SETTINGS" set_blueferry_settings
 # "probe" is the test program agents build to try out code. It crashes on purpose, so no pop-up for it.
 # To undo: omarchy crash mute probe off
 once crash-mute probe omarchy-crash-mute probe
+# The same for my own programs while I work on them: "tests" and "snakelet".
+once crash-mute-tests tests omarchy-crash-mute tests
+once crash-mute-snakelet snakelet omarchy-crash-mute snakelet
