@@ -41,6 +41,7 @@ Updates only go one way. To publish your own changes, commit and push from `~/.d
 | `secrets.sh` | everywhere | Shares keys between machines, encrypted, through a private repo. See [below](#shared-keys) |
 | `agents/AGENTS.md` | everywhere | Global rules for both Claude Code and Codex |
 | `agents/skills/<name>/SKILL.md` | everywhere | Skills for both agents |
+| `agents/claude-trust.sh` | everywhere | Typing `claude` in a folder trusts that folder, so Claude Code doesn't ask. Agents and scripts are still asked |
 | `agents/mcp.json` | everywhere | MCP servers for both agents |
 | `agents/tools.sh` | everywhere | Official plugins (Figma, Supabase, Vercel, GitHub, AWS), Google Workspace skills for `gws`, and the Blender add-on |
 | `omarchy/skills/<name>/SKILL.md` | Omarchy | Skills that only make sense on Omarchy |

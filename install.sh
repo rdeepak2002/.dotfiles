@@ -46,6 +46,14 @@ link "$HOME/.agents/AGENTS.md" "$HOME/.claude/CLAUDE.md"
 link "$HOME/.agents/AGENTS.md" "$HOME/.codex/AGENTS.md"
 link_skills "$DOTFILES/agents/skills"
 
+# Typing `claude` in a folder trusts it. Added to the shell's own file, which isn't in this repo.
+if [ "$PLATFORM" = macos ]; then shell_rc="$HOME/.zshrc"; else shell_rc="$HOME/.bashrc"; fi
+if ! grep -qs 'agents/claude-trust.sh' "$shell_rc"; then
+  printf '\n# From ~/.dotfiles: no folder trust question when I start Claude Code myself.\n[ -r "%s" ] && . "%s"\n' \
+    "$DOTFILES/agents/claude-trust.sh" "$DOTFILES/agents/claude-trust.sh" >>"$shell_rc"
+  echo "  set   $shell_rc"
+fi
+
 if [ "$PLATFORM" = omarchy ]; then
   echo "Omarchy"
   link_skills "$DOTFILES/omarchy/skills"
